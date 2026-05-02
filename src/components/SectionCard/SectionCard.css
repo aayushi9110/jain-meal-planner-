@@ -13,13 +13,13 @@
 }
 
 .section-card-head h3 {
-  font-family: "Fraunces", serif;
+  font-family: "Open Sans", sans-serif;
   font-size: 22px;
   line-height: 1;
 }
 
 .section-card-head p {
-  font-family: "DM Mono", monospace;
+  font-family: "Open Sans", sans-serif;
   color: var(--ink-soft);
   font-size: 10px;
   letter-spacing: 0.1em;

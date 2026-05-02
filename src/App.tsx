@@ -60,7 +60,7 @@ const APP_STYLES = `
   }
 
   body {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Open Sans", sans-serif;
     color: var(--ink);
     background:
       radial-gradient(circle at 0% 0%, #e8dcc1, transparent 50%),
@@ -97,7 +97,7 @@ const APP_STYLES = `
     padding: 12px 20px 0;
     display: flex;
     justify-content: space-between;
-    font-family: "DM Mono", monospace;
+    font-family: "Open Sans", sans-serif;
     font-size: 11px;
   }
 

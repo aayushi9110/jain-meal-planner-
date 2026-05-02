@@ -16,7 +16,7 @@ const GROCERY_PAGE_STYLES = `
   }
 
   .hero p:first-child {
-    font-family: "DM Mono", monospace;
+    font-family: "Open Sans", sans-serif;
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 0.16em;
@@ -25,7 +25,7 @@ const GROCERY_PAGE_STYLES = `
 
   .hero h1 {
     margin-top: 8px;
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", sans-serif;
     font-size: 37px;
     line-height: 0.95;
   }
@@ -83,11 +83,11 @@ const GROCERY_PAGE_STYLES = `
   }
 
   .grocery-item span {
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", sans-serif;
   }
 
   .grocery-item small {
-    font-family: "DM Mono", monospace;
+    font-family: "Open Sans", sans-serif;
     font-size: 9px;
     color: var(--ink-soft);
   }

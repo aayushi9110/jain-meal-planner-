@@ -26,7 +26,7 @@
 }
 
 .menu-eyebrow {
-  font-family: "DM Mono", monospace;
+  font-family: "Open Sans", sans-serif;
   text-transform: uppercase;
   font-size: 10px;
   letter-spacing: 0.15em;
@@ -48,5 +48,5 @@
   padding: 12px;
   display: flex;
   justify-content: space-between;
-  font-family: "Fraunces", serif;
+  font-family: "Open Sans", sans-serif;
 }

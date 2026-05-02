@@ -9,7 +9,7 @@ const PROFILE_PAGE_STYLES = `
   }
 
   .hero p:first-child {
-    font-family: "DM Mono", monospace;
+    font-family: "Open Sans", sans-serif;
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 0.16em;
@@ -18,7 +18,7 @@ const PROFILE_PAGE_STYLES = `
 
   .hero h1 {
     margin-top: 8px;
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", sans-serif;
     font-size: 37px;
     line-height: 0.95;
   }
@@ -53,14 +53,14 @@ const PROFILE_PAGE_STYLES = `
 
   .profile-grid span {
     display: block;
-    font-family: "DM Mono", monospace;
+    font-family: "Open Sans", sans-serif;
     font-size: 9px;
     text-transform: uppercase;
     color: var(--ink-soft);
   }
 
   .profile-grid strong {
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", sans-serif;
     font-size: 16px;
   }
 `;

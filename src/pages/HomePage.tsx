@@ -18,7 +18,7 @@ const HOME_PAGE_STYLES = `
   }
 
   .hero p:first-child {
-    font-family: "DM Mono", monospace;
+    font-family: "Open Sans", sans-serif;
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 0.16em;
@@ -27,7 +27,7 @@ const HOME_PAGE_STYLES = `
 
   .hero h1 {
     margin-top: 8px;
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", sans-serif;
     font-size: 37px;
     line-height: 0.95;
   }
@@ -48,7 +48,7 @@ const HOME_PAGE_STYLES = `
     color: var(--saffron-deep);
     border-radius: 999px;
     padding: 6px 10px;
-    font-family: "DM Mono", monospace;
+    font-family: "Open Sans", sans-serif;
     font-size: 10px;
   }
 
@@ -59,7 +59,7 @@ const HOME_PAGE_STYLES = `
   }
 
   .wellness-copy h4 {
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", sans-serif;
     font-size: 26px;
     line-height: 1;
   }

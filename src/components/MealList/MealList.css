@@ -13,13 +13,13 @@
 }
 
 .meal-item h4 {
-  font-family: "Fraunces", serif;
+  font-family: "Open Sans", sans-serif;
 }
 
 .meal-slot,
 .meal-detail,
 .meal-meta p {
-  font-family: "DM Mono", monospace;
+  font-family: "Open Sans", sans-serif;
   font-size: 10px;
   color: var(--ink-soft);
 }

@@ -12,19 +12,19 @@
 }
 
 .stat-value {
-  font-family: "Fraunces", serif;
+  font-family: "Open Sans", sans-serif;
   font-size: 26px;
 }
 
 .stat-value span {
   margin-left: 4px;
-  font-family: "DM Mono", monospace;
+  font-family: "Open Sans", sans-serif;
   font-size: 10px;
   color: var(--ink-soft);
 }
 
 .stat-label {
-  font-family: "DM Mono", monospace;
+  font-family: "Open Sans", sans-serif;
   font-size: 10px;
   color: var(--ink-soft);
   letter-spacing: 0.08em;
