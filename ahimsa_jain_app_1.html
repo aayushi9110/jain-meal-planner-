@@ -1,0 +1,4874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ahimsa — Mindful Jain Living</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@300;400;500&family=Caveat:wght@400;500;600;700&family=Kalam:wght@300;400;700&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5efe2;
+    --cream-soft: #faf6ec;
+    --ivory: #fefcf6;
+    --saffron: #d97732;
+    --saffron-deep: #b85a1d;
+    --terracotta: #c8634a;
+    --sage: #6b7e5a;
+    --sage-deep: #4a5a3e;
+    --sage-soft: #aab59c;
+    --gold: #c8932e;
+    --gold-soft: #e6c56a;
+    --ink: #2d2418;
+    --ink-soft: #574a36;
+    --clay: #8b6f4e;
+    --shadow: rgba(45, 36, 24, 0.12);
+    --shadow-deep: rgba(45, 36, 24, 0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background:
+      radial-gradient(ellipse at top left, #e8dcc1 0%, transparent 60%),
+      radial-gradient(ellipse at bottom right, #d4c4a3 0%, transparent 50%),
+      #c9b894;
+    min-height: 100vh;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-x: hidden;
+  }
+
+  /* Phone frame */
+  .phone {
+    width: 390px;
+    height: 844px;
+    background: var(--cream);
+    border-radius: 48px;
+    box-shadow:
+      0 0 0 12px #1a1410,
+      0 0 0 14px #3a2e20,
+      0 40px 80px -20px rgba(0,0,0,0.5),
+      0 20px 40px -10px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phone::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 28px;
+    background: #1a1410;
+    border-radius: 0 0 18px 18px;
+    z-index: 1000;
+  }
+
+  .screen {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+    scrollbar-width: none;
+    background: var(--cream);
+  }
+  .screen::-webkit-scrollbar { display: none; }
+
+  /* Status bar */
+  .status-bar {
+    position: sticky;
+    top: 0;
+    height: 50px;
+    padding: 18px 32px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink);
+    z-index: 50;
+    background: transparent;
+  }
+
+  .status-bar .right { display: flex; gap: 6px; align-items: center; }
+  .status-bar svg { width: 14px; height: 14px; }
+
+  /* Page system */
+  .page {
+    display: none;
+    padding: 0 0 100px;
+    animation: fadeIn 0.4s ease;
+  }
+  .page.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 24px 20px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo-mark {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-text {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .logo-text em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--saffron-deep);
+  }
+
+  .menu-btn {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--ink);
+    background: transparent;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .menu-btn:hover { background: var(--ink); }
+  .menu-btn:hover span { background: var(--cream); }
+  .menu-btn span {
+    width: 14px;
+    height: 1.5px;
+    background: var(--ink);
+    transition: all 0.3s;
+  }
+  .menu-btn span:nth-child(2) { width: 10px; }
+
+  /* HOME / LANDING */
+  .hero {
+    padding: 12px 24px 32px;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage-deep);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--sage-deep);
+  }
+
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-size: 52px;
+    line-height: 0.95;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .hero-title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--saffron-deep);
+    font-feature-settings: 'swsh' 1;
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+    max-width: 320px;
+    font-weight: 400;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+
+  .cta {
+    flex: 1;
+    padding: 16px 20px;
+    border-radius: 100px;
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .cta-primary {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .cta-primary:hover { background: var(--saffron-deep); transform: translateY(-2px); }
+
+  .cta-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+  }
+  .cta-secondary:hover { background: var(--ink); color: var(--cream); }
+
+  /* Dashboard */
+  .dashboard {
+    padding: 0 24px 24px;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .section-label span:last-child {
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0.05em;
+    color: var(--saffron-deep);
+  }
+
+  .progress-card {
+    background: linear-gradient(135deg, #2d2418 0%, #3d3022 100%);
+    border-radius: 28px;
+    padding: 24px;
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .progress-card::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 160px;
+    height: 160px;
+    background: radial-gradient(circle, var(--saffron) 0%, transparent 70%);
+    opacity: 0.4;
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .level-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: rgba(216, 119, 50, 0.2);
+    border: 1px solid var(--saffron);
+    border-radius: 100px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+  }
+
+  .progress-name {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    font-weight: 400;
+    opacity: 0.7;
+    margin-bottom: 4px;
+  }
+
+  .progress-level {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1;
+    color: var(--gold-soft);
+  }
+  .progress-level em {
+    font-size: 18px;
+    color: var(--cream);
+    opacity: 0.6;
+    font-style: normal;
+  }
+
+  .progress-bar-wrap {
+    margin-top: 20px;
+    position: relative;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+    opacity: 0.7;
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: rgba(245, 239, 226, 0.15);
+    border-radius: 100px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 73%;
+    background: linear-gradient(90deg, var(--saffron) 0%, var(--gold-soft) 100%);
+    border-radius: 100px;
+    position: relative;
+    animation: fillProgress 1.5s ease-out;
+  }
+
+  @keyframes fillProgress {
+    from { width: 0; }
+    to { width: 73%; }
+  }
+
+  /* Stats grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card {
+    background: var(--ivory);
+    border: 1px solid rgba(45, 36, 24, 0.08);
+    border-radius: 20px;
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+
+  .stat-icon.sage { background: rgba(107, 126, 90, 0.15); color: var(--sage-deep); }
+  .stat-icon.saffron { background: rgba(217, 119, 50, 0.15); color: var(--saffron-deep); }
+  .stat-icon.terracotta { background: rgba(200, 99, 74, 0.15); color: var(--terracotta); }
+  .stat-icon.gold { background: rgba(200, 147, 46, 0.15); color: var(--gold); }
+
+  .stat-value {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .stat-value em {
+    font-size: 12px;
+    color: var(--clay);
+    font-style: normal;
+    font-family: 'DM Mono', monospace;
+    margin-left: 2px;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--clay);
+  }
+
+  /* Meals tracker */
+  .meals-card {
+    background: var(--ivory);
+    border-radius: 24px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(45, 36, 24, 0.06);
+  }
+
+  .meals-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .meals-title {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .meals-title em {
+    font-style: italic;
+    color: var(--saffron-deep);
+    font-weight: 300;
+  }
+
+  .add-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: all 0.3s;
+  }
+  .add-btn:hover { background: var(--saffron-deep); transform: rotate(90deg); }
+
+  .meal-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px dashed rgba(45, 36, 24, 0.1);
+  }
+  .meal-item:last-child { border-bottom: none; }
+
+  .meal-time {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .meal-info { flex: 1; }
+  .meal-name {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 2px;
+  }
+  .meal-detail {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--clay);
+    letter-spacing: 0.05em;
+  }
+
+  .meal-cal {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--saffron-deep);
+    font-weight: 500;
+  }
+
+  /* Wisdom quote */
+  .wisdom {
+    margin: 16px 24px;
+    padding: 24px;
+    background:
+      linear-gradient(135deg, var(--sage-deep) 0%, #3d4f33 100%);
+    border-radius: 24px;
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .wisdom::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    right: 10px;
+    font-family: 'Fraunces', serif;
+    font-size: 140px;
+    opacity: 0.15;
+    line-height: 1;
+  }
+
+  .wisdom-text {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.4;
+    margin-bottom: 12px;
+    position: relative;
+  }
+
+  .wisdom-author {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  /* Bottom nav */
+  .bottom-nav {
+    position: absolute;
+    bottom: 12px;
+    left: 16px;
+    right: 16px;
+    background: rgba(45, 36, 24, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 100px;
+    padding: 12px 8px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 100;
+    box-shadow: 0 10px 30px var(--shadow-deep);
+  }
+
+  .nav-item {
+    background: none;
+    border: none;
+    color: rgba(245, 239, 226, 0.5);
+    cursor: pointer;
+    padding: 10px 10px;
+    border-radius: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: all 0.3s;
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .nav-item.active {
+    background: var(--saffron);
+    color: var(--cream);
+  }
+
+  .nav-item svg { width: 18px; height: 18px; }
+
+  /* HAMBURGER MENU OVERLAY */
+  .menu-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    z-index: 200;
+    display: none;
+    flex-direction: column;
+    padding: 60px 32px 32px;
+    color: var(--cream);
+    overflow-y: auto;
+  }
+  .menu-overlay.active { display: flex; animation: slideDown 0.4s ease; }
+
+  @keyframes slideDown {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+  }
+
+  .menu-close {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--cream);
+    background: transparent;
+    border-radius: 50%;
+    color: var(--cream);
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .menu-close:hover { background: var(--saffron); border-color: var(--saffron); }
+
+  .menu-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 24px;
+    margin-top: 20px;
+  }
+
+  .menu-list {
+    list-style: none;
+    margin-bottom: 32px;
+  }
+
+  .menu-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(245, 239, 226, 0.1);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .menu-link:hover { padding-left: 8px; }
+  .menu-link:hover .menu-link-text { color: var(--saffron); }
+
+  .menu-link-text {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    transition: color 0.3s;
+  }
+  .menu-link-text em {
+    font-style: italic;
+    color: var(--gold-soft);
+  }
+
+  .menu-link-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: rgba(245, 239, 226, 0.5);
+  }
+
+  .menu-footer {
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(245, 239, 226, 0.1);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: rgba(245, 239, 226, 0.5);
+    line-height: 1.6;
+  }
+
+  /* PAGE HEADER (for inner pages) */
+  .page-hero {
+    padding: 16px 24px 28px;
+  }
+
+  .page-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .page-eyebrow::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--clay);
+  }
+
+  .page-title {
+    font-family: 'Fraunces', serif;
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+  }
+  .page-title em {
+    font-style: italic;
+    color: var(--saffron-deep);
+  }
+
+  .page-desc {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 320px;
+  }
+
+  /* REFRIGERATOR PAGE */
+  .fridge-container {
+    padding: 0 24px;
+  }
+
+  .fridge-visual {
+    background: linear-gradient(180deg, #e8e0cf 0%, #d4c8af 100%);
+    border-radius: 24px;
+    padding: 20px;
+    margin-bottom: 16px;
+    position: relative;
+    box-shadow: inset 0 2px 8px rgba(45, 36, 24, 0.1);
+  }
+
+  .fridge {
+    background: linear-gradient(135deg, #faf6ec 0%, #ebe2cc 100%);
+    border-radius: 16px;
+    height: 280px;
+    position: relative;
+    box-shadow:
+      inset 0 0 0 2px rgba(45, 36, 24, 0.1),
+      0 4px 12px rgba(45, 36, 24, 0.15);
+    overflow: hidden;
+  }
+
+  .fridge-handle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 60px;
+    background: var(--clay);
+    border-radius: 4px;
+  }
+
+  .fridge-shelf {
+    position: absolute;
+    left: 16px;
+    right: 24px;
+    border-bottom: 1px solid rgba(45, 36, 24, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 4px;
+  }
+  .fridge-shelf:nth-child(1) { top: 22%; height: 18%; }
+  .fridge-shelf:nth-child(2) { top: 40%; height: 18%; }
+  .fridge-shelf:nth-child(3) { top: 58%; height: 18%; }
+  .fridge-shelf:nth-child(4) { top: 76%; height: 18%; }
+
+  .fridge-item {
+    width: 24px;
+    height: 32px;
+    border-radius: 4px 4px 6px 6px;
+    background: var(--saffron);
+    position: relative;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .fridge-item:hover { transform: translateY(-3px) scale(1.1); }
+  .fridge-item.tall { height: 38px; width: 22px; }
+  .fridge-item.round { border-radius: 50% 50% 8px 8px; }
+  .fridge-item.s { background: var(--sage); }
+  .fridge-item.t { background: var(--terracotta); }
+  .fridge-item.g { background: var(--gold); }
+  .fridge-item.c { background: var(--clay); }
+  .fridge-item.d { background: var(--sage-deep); }
+  .fridge-item.cream-color { background: #e8d9b8; }
+
+  .fridge-light {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 4px;
+    background: var(--gold-soft);
+    border-radius: 2px;
+    box-shadow: 0 0 12px var(--gold-soft);
+  }
+
+  .fridge-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .fridge-action {
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    padding: 14px;
+    border-radius: 100px;
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s;
+  }
+  .fridge-action:hover { background: var(--saffron-deep); }
+  .fridge-action.outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+  }
+  .fridge-action.outline:hover { background: var(--ink); color: var(--cream); }
+
+  /* Inventory list */
+  .inventory-section {
+    margin-top: 24px;
+  }
+
+  .inventory-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .inventory-card {
+    background: var(--ivory);
+    border-radius: 16px;
+    padding: 14px;
+    border: 1px solid rgba(45, 36, 24, 0.06);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .inv-emoji {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .inv-info { flex: 1; min-width: 0; }
+  .inv-name {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.1;
+    margin-bottom: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .inv-qty {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--clay);
+    letter-spacing: 0.05em;
+  }
+  .inv-status {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sage);
+  }
+  .inv-status.low { background: var(--saffron); }
+  .inv-status.out { background: var(--terracotta); }
+
+  /* RECIPES PAGE */
+  .recipes-container {
+    padding: 0 24px;
+  }
+
+  .body-analysis {
+    background: linear-gradient(135deg, #d97732 0%, #b85a1d 100%);
+    color: var(--cream);
+    padding: 20px;
+    border-radius: 24px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .body-analysis::before {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: -30px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .dosha-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-bottom: 6px;
+  }
+
+  .dosha-name {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .dosha-tip {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    line-height: 1.4;
+    opacity: 0.9;
+    position: relative;
+  }
+
+  .filter-pills {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    scrollbar-width: none;
+  }
+  .filter-pills::-webkit-scrollbar { display: none; }
+
+  .pill {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    border-radius: 100px;
+    background: var(--ivory);
+    border: 1px solid rgba(45, 36, 24, 0.1);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .pill.active, .pill:hover {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+
+  .recipe-card {
+    background: var(--ivory);
+    border-radius: 24px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    border: 1px solid rgba(45, 36, 24, 0.06);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .recipe-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px var(--shadow); }
+
+  .recipe-img {
+    height: 140px;
+    background: linear-gradient(135deg, var(--sage-soft) 0%, var(--sage) 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .recipe-img.warm { background: linear-gradient(135deg, var(--gold-soft) 0%, var(--saffron) 100%); }
+  .recipe-img.earth { background: linear-gradient(135deg, #c4a47c 0%, var(--clay) 100%); }
+
+  .recipe-img-icon {
+    font-size: 64px;
+    opacity: 0.9;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+  }
+
+  .recipe-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 10px;
+    background: rgba(45, 36, 24, 0.85);
+    backdrop-filter: blur(10px);
+    color: var(--cream);
+    border-radius: 100px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .recipe-fav {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    background: rgba(254, 252, 246, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+  }
+  .recipe-fav:hover { background: var(--saffron); color: var(--cream); }
+
+  .recipe-content {
+    padding: 16px 18px;
+  }
+
+  .recipe-name {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.1;
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .recipe-name em { font-style: italic; color: var(--saffron-deep); font-weight: 300; }
+
+  .recipe-meta {
+    display: flex;
+    gap: 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--clay);
+    letter-spacing: 0.05em;
+    margin-top: 8px;
+  }
+
+  .recipe-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* LOGIN/ONBOARDING */
+  .login-page {
+    background: linear-gradient(180deg, #f5efe2 0%, #e8dcc1 100%);
+    min-height: 100%;
+    padding: 60px 32px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .login-page::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(217, 119, 50, 0.2) 0%, transparent 70%);
+  }
+
+  .login-page::after {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    left: -50px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(107, 126, 90, 0.2) 0%, transparent 70%);
+  }
+
+  .login-header {
+    margin-bottom: 32px;
+    position: relative;
+  }
+
+  .login-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--saffron-deep);
+    margin-bottom: 16px;
+  }
+
+  .login-title {
+    font-family: 'Fraunces', serif;
+    font-size: 44px;
+    line-height: 0.95;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+  }
+  .login-title em { font-style: italic; color: var(--saffron-deep); }
+
+  .login-sub {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  .step-indicator {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .step-dot {
+    flex: 1;
+    height: 3px;
+    background: rgba(45, 36, 24, 0.15);
+    border-radius: 100px;
+    transition: all 0.3s;
+  }
+  .step-dot.active { background: var(--saffron-deep); }
+
+  .form-group {
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .form-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 14px 18px;
+    background: var(--ivory);
+    border: 1px solid rgba(45, 36, 24, 0.15);
+    border-radius: 14px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--ink);
+    transition: all 0.3s;
+  }
+  .form-input:focus {
+    outline: none;
+    border-color: var(--saffron);
+    background: white;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    padding: 10px 16px;
+    border-radius: 100px;
+    background: var(--ivory);
+    border: 1px solid rgba(45, 36, 24, 0.15);
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .chip:hover { background: var(--cream); }
+  .chip.selected {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+  .chip.selected.saffron {
+    background: var(--saffron-deep);
+    border-color: var(--saffron-deep);
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 18px;
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    border-radius: 100px;
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .submit-btn:hover { background: var(--saffron-deep); transform: translateY(-2px); }
+
+  .login-meta {
+    text-align: center;
+    margin-top: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--clay);
+  }
+  .login-meta a { color: var(--saffron-deep); text-decoration: none; }
+
+  /* DECORATIVE LOTUS / MOTIF */
+  .lotus-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 24px 24px 16px;
+    color: var(--clay);
+  }
+  .lotus-divider::before, .lotus-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--clay);
+    opacity: 0.3;
+  }
+
+  /* ========== TITHI NOTIFICATION BANNER ========== */
+  .tithi-banner {
+    margin: 0 24px 20px;
+    background: linear-gradient(135deg, #b85a1d 0%, #8b4315 100%);
+    border-radius: 20px;
+    padding: 16px 18px;
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+  .tithi-banner:hover { transform: translateY(-2px); }
+
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 4px 20px rgba(184, 90, 29, 0.3); }
+    50% { box-shadow: 0 4px 30px rgba(184, 90, 29, 0.5); }
+  }
+
+  .tithi-banner::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, var(--gold-soft) 0%, transparent 70%);
+    opacity: 0.3;
+  }
+
+  .tithi-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(254, 252, 246, 0.15);
+    border: 1px solid rgba(254, 252, 246, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .moon-phase {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--gold-soft);
+    position: relative;
+    box-shadow: -4px 0 0 -1px var(--cream) inset;
+  }
+
+  .tithi-content { flex: 1; position: relative; }
+
+  .tithi-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 2px;
+  }
+
+  .tithi-name {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 3px;
+  }
+  .tithi-name em { font-style: italic; color: var(--gold-soft); font-weight: 300; }
+
+  .tithi-msg {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    opacity: 0.9;
+    line-height: 1.3;
+  }
+
+  .tithi-arrow {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    opacity: 0.7;
+    position: relative;
+  }
+
+  /* ========== WEEKLY CALENDAR PAGE ========== */
+  .calendar-container { padding: 0 24px; }
+
+  /* Gujarati month header */
+  .guj-month-card {
+    background: linear-gradient(135deg, #2d2418 0%, #3d3022 100%);
+    border-radius: 24px;
+    padding: 20px 22px;
+    color: var(--cream);
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .guj-month-card::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -30px;
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, var(--saffron) 0%, transparent 70%);
+    opacity: 0.35;
+  }
+
+  .guj-month-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .guj-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 4px;
+  }
+
+  .guj-month-name {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .guj-month-name em { font-style: italic; color: var(--gold-soft); }
+
+  .samvat-badge {
+    padding: 5px 11px;
+    background: rgba(217, 119, 50, 0.2);
+    border: 1px solid var(--saffron);
+    border-radius: 100px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--gold-soft);
+    white-space: nowrap;
+  }
+
+  .paksha-toggle {
+    display: flex;
+    gap: 6px;
+    margin-top: 4px;
+    position: relative;
+  }
+
+  .paksha-btn {
+    flex: 1;
+    padding: 8px 10px;
+    background: rgba(254, 252, 246, 0.08);
+    border: 1px solid rgba(254, 252, 246, 0.15);
+    border-radius: 100px;
+    color: var(--cream);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+  }
+  .paksha-btn.active {
+    background: var(--saffron);
+    border-color: var(--saffron);
+    color: var(--ink);
+  }
+
+  /* Week selector */
+  .week-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding: 0 4px;
+  }
+
+  .week-range {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .week-range em { font-style: italic; color: var(--saffron-deep); font-weight: 400; }
+
+  .week-arrows { display: flex; gap: 6px; }
+  .week-arrow {
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(45, 36, 24, 0.3);
+    background: transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Fraunces', serif;
+    color: var(--ink);
+  }
+  .week-arrow:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+
+  /* Day strip */
+  .day-strip {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-bottom: 20px;
+  }
+
+  .day-cell {
+    background: var(--ivory);
+    border: 1px solid rgba(45, 36, 24, 0.08);
+    border-radius: 14px;
+    padding: 10px 4px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .day-cell:hover { transform: translateY(-2px); }
+  .day-cell.active {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+  .day-cell.tithi-day {
+    background: linear-gradient(180deg, #f5e5c9 0%, #ead8a8 100%);
+    border-color: var(--gold);
+  }
+  .day-cell.tithi-day.active {
+    background: linear-gradient(180deg, var(--saffron) 0%, var(--saffron-deep) 100%);
+    color: var(--cream);
+    border-color: var(--saffron-deep);
+  }
+
+  .day-weekday {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 4px;
+  }
+
+  .day-num {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1;
+    margin-bottom: 3px;
+  }
+
+  .day-tithi-small {
+    font-family: 'DM Mono', monospace;
+    font-size: 7px;
+    letter-spacing: 0.05em;
+    opacity: 0.7;
+    text-transform: uppercase;
+  }
+
+  .day-dot {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--saffron);
+  }
+
+  /* Day detail card */
+  .day-detail {
+    background: var(--ivory);
+    border-radius: 22px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(45, 36, 24, 0.06);
+  }
+
+  .day-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+
+  .day-detail-date {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+  }
+  .day-detail-date em { font-style: italic; color: var(--saffron-deep); font-weight: 400; }
+
+  .day-detail-tithi {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 16px;
+  }
+
+  .parva-warning {
+    background: rgba(184, 90, 29, 0.08);
+    border: 1px dashed var(--saffron-deep);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .warning-icon {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    color: var(--saffron-deep);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .warning-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .warning-text strong { color: var(--saffron-deep); font-weight: 600; }
+
+  /* Meal slots in detail */
+  .meal-slot {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px dashed rgba(45, 36, 24, 0.1);
+  }
+  .meal-slot:last-child { border-bottom: none; }
+
+  .meal-slot-time {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .meal-slot-info { flex: 1; }
+  .meal-slot-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 2px;
+  }
+  .meal-slot-name {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .meal-slot-name em { font-style: italic; color: var(--saffron-deep); font-weight: 300; }
+  .meal-slot-name.empty { opacity: 0.4; font-weight: 400; font-style: italic; }
+
+  .meal-slot-edit {
+    background: none;
+    border: 1px solid rgba(45, 36, 24, 0.2);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--ink);
+    transition: all 0.3s;
+  }
+  .meal-slot-edit:hover { background: var(--ink); color: var(--cream); }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    gap: 14px;
+    padding: 14px;
+    background: var(--ivory);
+    border-radius: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    justify-content: space-around;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .legend-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+  }
+  .legend-swatch.regular { background: var(--cream); border: 1px solid var(--clay); }
+  .legend-swatch.parva { background: linear-gradient(180deg, #f5e5c9 0%, #ead8a8 100%); border: 1px solid var(--gold); }
+  .legend-swatch.fast { background: var(--saffron-deep); }
+
+  /* Upcoming tithis */
+  .upcoming-tithis {
+    margin-bottom: 20px;
+  }
+
+  .upcoming-list {
+    background: var(--ivory);
+    border-radius: 20px;
+    padding: 4px 16px;
+    border: 1px solid rgba(45, 36, 24, 0.06);
+  }
+
+  .upcoming-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(45, 36, 24, 0.06);
+  }
+  .upcoming-item:last-child { border-bottom: none; }
+
+  .upcoming-date {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .upcoming-date.special {
+    background: linear-gradient(135deg, var(--saffron) 0%, var(--saffron-deep) 100%);
+    color: var(--cream);
+  }
+  .upcoming-date-num {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .upcoming-date-mon {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 2px;
+    opacity: 0.8;
+  }
+
+  .upcoming-info { flex: 1; }
+  .upcoming-tithi-name {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.1;
+    margin-bottom: 2px;
+  }
+  .upcoming-tithi-name em { font-style: italic; color: var(--saffron-deep); font-weight: 300; }
+
+  .upcoming-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.05em;
+    color: var(--clay);
+  }
+
+  .bell-toggle {
+    width: 36px;
+    height: 20px;
+    background: var(--sage);
+    border-radius: 100px;
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.3s;
+    border: none;
+  }
+  .bell-toggle::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 16px;
+    height: 16px;
+    background: var(--cream);
+    border-radius: 50%;
+    transition: all 0.3s;
+  }
+  .bell-toggle.off { background: rgba(45, 36, 24, 0.2); }
+  .bell-toggle.off::after { right: calc(100% - 18px); }
+
+  /* ========== CALORIE + PROTEIN TRACKER ========== */
+  .nutrition-card {
+    background: linear-gradient(135deg, #faf6ec 0%, #f0e6d0 100%);
+    border-radius: 28px;
+    padding: 22px 20px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(45, 36, 24, 0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nutrition-card::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: -30px;
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, rgba(217, 119, 50, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .nutrition-card::after {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    right: -30px;
+    width: 160px;
+    height: 160px;
+    background: radial-gradient(circle, rgba(107, 126, 90, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .nutrition-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .nutrition-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .nutrition-title em {
+    font-style: italic;
+    color: var(--saffron-deep);
+    font-weight: 300;
+  }
+
+  .nutrition-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-top: 4px;
+  }
+
+  .streak-fire {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: linear-gradient(135deg, var(--saffron) 0%, var(--saffron-deep) 100%);
+    color: var(--cream);
+    padding: 6px 11px;
+    border-radius: 100px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 12px rgba(217, 119, 50, 0.3);
+  }
+
+  /* Dual ring */
+  .rings-wrap {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .ring-container {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    flex-shrink: 0;
+  }
+
+  .ring-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  .ring-track {
+    fill: none;
+    stroke: rgba(45, 36, 24, 0.08);
+    stroke-width: 10;
+  }
+
+  .ring-fill {
+    fill: none;
+    stroke-width: 10;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1.5s ease-out;
+  }
+
+  .ring-fill.calorie {
+    stroke: url(#calorieGrad);
+  }
+
+  .ring-fill.protein {
+    stroke: url(#proteinGrad);
+  }
+
+  .ring-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .ring-big {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .ring-big em {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--clay);
+    font-style: normal;
+    margin-left: 2px;
+  }
+
+  .ring-small {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--clay);
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .ring-emoji {
+    font-size: 20px;
+    margin-bottom: 2px;
+  }
+
+  /* Nutrition legend beside rings */
+  .nutrition-metrics {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .metric-row {
+    background: rgba(254, 252, 246, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(45, 36, 24, 0.08);
+    border-radius: 14px;
+    padding: 10px 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .metric-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .metric-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .metric-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+  .metric-dot.cal { background: var(--saffron); }
+  .metric-dot.prot { background: var(--sage); }
+
+  .metric-val {
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .metric-val em {
+    font-family: 'DM Mono', monospace;
+    font-style: normal;
+    color: var(--clay);
+    font-size: 9px;
+    font-weight: 400;
+  }
+
+  .metric-bar {
+    height: 4px;
+    background: rgba(45, 36, 24, 0.08);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .metric-bar-fill {
+    height: 100%;
+    border-radius: 100px;
+    animation: slideFill 1.5s ease-out;
+  }
+  .metric-bar-fill.cal { background: linear-gradient(90deg, var(--saffron) 0%, var(--gold-soft) 100%); }
+  .metric-bar-fill.prot { background: linear-gradient(90deg, var(--sage-deep) 0%, var(--sage) 100%); }
+
+  @keyframes slideFill {
+    from { width: 0 !important; }
+  }
+
+  /* Fun fact */
+  .fun-fact {
+    background: linear-gradient(135deg, var(--sage-deep) 0%, #3d4f33 100%);
+    color: var(--cream);
+    padding: 12px 14px;
+    border-radius: 14px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    position: relative;
+    margin-bottom: 16px;
+  }
+
+  .fun-emoji {
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .fun-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    line-height: 1.3;
+    flex: 1;
+  }
+  .fun-text strong {
+    font-weight: 600;
+    color: var(--gold-soft);
+  }
+
+  /* Protein sources breakdown */
+  .protein-sources {
+    position: relative;
+  }
+
+  .sources-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 10px;
+  }
+
+  .sources-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .source-chip {
+    background: var(--ivory);
+    border: 1px solid rgba(45, 36, 24, 0.08);
+    border-radius: 14px;
+    padding: 10px 4px;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .source-chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--sage);
+  }
+
+  .source-emoji {
+    font-size: 22px;
+    margin-bottom: 4px;
+    line-height: 1;
+  }
+
+  .source-name {
+    font-family: 'Fraunces', serif;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1;
+    margin-bottom: 3px;
+    color: var(--ink);
+  }
+
+  .source-grams {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.05em;
+    color: var(--sage-deep);
+    font-weight: 500;
+  }
+
+  /* Protein badge on meal items */
+  .meal-nutrition {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+
+  .meal-protein {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.05em;
+    color: var(--sage-deep);
+    background: rgba(107, 126, 90, 0.12);
+    padding: 2px 6px;
+    border-radius: 100px;
+  }
+
+  /* ========== END CALORIE + PROTEIN TRACKER ========== */
+
+  /* ========== GROCERY LIST PAGE (HANDWRITTEN) ========== */
+  .grocery-page-bg {
+    background:
+      radial-gradient(ellipse at top, #e8dcc1 0%, #c9b894 100%);
+    min-height: 100%;
+    padding: 20px 0 100px;
+  }
+
+  .grocery-header {
+    padding: 0 24px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .grocery-title-block {
+    font-family: 'Caveat', cursive;
+  }
+
+  .grocery-kicker {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 4px;
+  }
+
+  .grocery-title-hand {
+    font-family: 'Caveat', cursive;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 0.9;
+    color: var(--ink);
+    transform: rotate(-2deg);
+    display: inline-block;
+    text-shadow: 1px 1px 0 rgba(45, 36, 24, 0.08);
+  }
+  .grocery-title-hand .swash {
+    color: var(--saffron-deep);
+    font-style: italic;
+  }
+
+  /* Notepad / paper */
+  .notepad {
+    margin: 0 20px;
+    background:
+      linear-gradient(180deg, #fffaed 0%, #fdf5e0 100%);
+    border-radius: 4px 4px 16px 16px;
+    position: relative;
+    box-shadow:
+      0 2px 4px rgba(45, 36, 24, 0.08),
+      0 12px 30px rgba(45, 36, 24, 0.2),
+      0 24px 60px rgba(45, 36, 24, 0.15);
+    padding: 28px 22px 24px 38px;
+    transform: rotate(-0.5deg);
+    transition: transform 0.3s;
+  }
+
+  /* Ruled paper lines */
+  .notepad::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: repeating-linear-gradient(
+      transparent 0px,
+      transparent 31px,
+      rgba(107, 126, 90, 0.25) 31px,
+      rgba(107, 126, 90, 0.25) 32px
+    );
+    background-position: 0 40px;
+    border-radius: 4px 4px 16px 16px;
+    pointer-events: none;
+  }
+
+  /* Red margin line */
+  .notepad::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 28px;
+    width: 1px;
+    background: rgba(200, 99, 74, 0.4);
+  }
+
+  /* Torn top edge */
+  .notepad-tear {
+    position: absolute;
+    top: -3px;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background:
+      radial-gradient(circle at 5px 3px, transparent 2px, #fffaed 2.5px) 0 0 / 10px 6px;
+    pointer-events: none;
+  }
+
+  /* Punch holes */
+  .notepad-holes {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 10px;
+    width: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    padding: 16px 0;
+    pointer-events: none;
+  }
+  .hole {
+    width: 10px;
+    height: 10px;
+    background:
+      radial-gradient(circle at 40% 30%, #c9b894 0%, #8b7a5a 60%, #2d2418 100%);
+    border-radius: 50%;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.6);
+  }
+
+  /* Date scribble */
+  .notepad-date {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--terracotta);
+    margin-bottom: 10px;
+    transform: rotate(-1deg);
+    display: inline-block;
+    position: relative;
+    z-index: 2;
+  }
+  .notepad-date .date-underline {
+    display: block;
+    width: 60%;
+    height: 2px;
+    background: var(--terracotta);
+    margin-top: -4px;
+    border-radius: 100px;
+    opacity: 0.6;
+    transform: skewX(-10deg);
+  }
+
+  .notepad-heading {
+    font-family: 'Caveat', cursive;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 16px;
+    transform: rotate(-1deg);
+    display: inline-block;
+    position: relative;
+    z-index: 2;
+  }
+
+  .notepad-heading .highlight {
+    background: linear-gradient(180deg, transparent 55%, rgba(230, 197, 106, 0.6) 55%, rgba(230, 197, 106, 0.6) 90%, transparent 90%);
+    padding: 0 4px;
+  }
+
+  /* Grocery items list */
+  .grocery-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .grocery-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 3px 0;
+    height: 32px;
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .grocery-item:hover { transform: translateX(4px); }
+
+  .check-circle {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    flex-shrink: 0;
+    position: relative;
+    transition: all 0.3s;
+  }
+
+  .grocery-item.done .check-circle {
+    background: var(--saffron-deep);
+    border-color: var(--saffron-deep);
+  }
+
+  .grocery-item.done .check-circle::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 6px;
+    width: 6px;
+    height: 11px;
+    border: solid var(--cream);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  .grocery-item.done .item-text {
+    position: relative;
+    color: var(--clay);
+  }
+  .grocery-item.done .item-text::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -4px;
+    right: -4px;
+    height: 2px;
+    background: var(--terracotta);
+    transform: rotate(-1deg);
+    opacity: 0.7;
+  }
+
+  .item-text {
+    flex: 1;
+    line-height: 1.2;
+    transition: all 0.3s;
+  }
+
+  .item-qty {
+    font-family: 'Kalam', cursive;
+    font-size: 14px;
+    color: var(--clay);
+    font-weight: 400;
+  }
+
+  .item-delete {
+    opacity: 0;
+    background: none;
+    border: none;
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    color: var(--terracotta);
+    cursor: pointer;
+    transition: all 0.3s;
+    padding: 0 4px;
+  }
+  .grocery-item:hover .item-delete { opacity: 1; }
+
+  /* Add item input row */
+  .add-item-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 3px 0;
+    height: 32px;
+    position: relative;
+    z-index: 2;
+    margin-top: 4px;
+  }
+
+  .add-circle {
+    width: 22px;
+    height: 22px;
+    border: 2px dashed var(--saffron);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--saffron-deep);
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    padding-bottom: 2px;
+  }
+
+  .hand-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.2;
+    padding: 0;
+    caret-color: var(--saffron-deep);
+  }
+  .hand-input::placeholder {
+    color: rgba(45, 36, 24, 0.35);
+    font-style: italic;
+  }
+
+  /* Sticky note for count */
+  .sticky-note {
+    position: absolute;
+    top: 18px;
+    right: -10px;
+    background: #f5d98a;
+    padding: 12px 14px 10px;
+    transform: rotate(6deg);
+    box-shadow:
+      0 2px 4px rgba(45, 36, 24, 0.15),
+      0 6px 16px rgba(45, 36, 24, 0.2);
+    z-index: 3;
+    font-family: 'Caveat', cursive;
+    text-align: center;
+    min-width: 74px;
+  }
+  .sticky-note::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-5deg);
+    width: 40px;
+    height: 10px;
+    background: rgba(200, 99, 74, 0.4);
+    border-radius: 2px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+  .sticky-big {
+    font-family: 'Caveat', cursive;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .sticky-small {
+    font-family: 'Caveat', cursive;
+    font-size: 16px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+    line-height: 1;
+  }
+
+  /* Doodle divider */
+  .doodle-divider {
+    text-align: center;
+    font-family: 'Caveat', cursive;
+    font-size: 28px;
+    color: var(--saffron);
+    margin: 14px 0 10px;
+    position: relative;
+    z-index: 2;
+    transform: rotate(-0.5deg);
+    letter-spacing: 8px;
+  }
+
+  .notepad-note {
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    color: var(--sage-deep);
+    margin-top: 16px;
+    transform: rotate(-0.5deg);
+    position: relative;
+    z-index: 2;
+    line-height: 1.3;
+  }
+  .notepad-note::before {
+    content: '↳ ';
+    color: var(--terracotta);
+    font-weight: 700;
+  }
+
+  /* ========== SUGGESTIONS PANEL ========== */
+  .suggestions-wrap {
+    padding: 24px 24px 0;
+  }
+
+  .suggestions-label {
+    font-family: 'Kalam', cursive;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+    transform: rotate(-1deg);
+    display: inline-block;
+  }
+
+  .suggestions-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 14px;
+  }
+
+  .suggestion-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+  }
+  .suggestion-tabs::-webkit-scrollbar { display: none; }
+
+  .sug-tab {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    border-radius: 100px;
+    background: rgba(254, 252, 246, 0.7);
+    border: 1px solid rgba(45, 36, 24, 0.12);
+    font-family: 'Caveat', cursive;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sug-tab.active, .sug-tab:hover {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+    transform: rotate(-1deg);
+  }
+
+  .sug-emoji { font-size: 16px; }
+
+  .sug-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .sug-card {
+    background: rgba(254, 252, 246, 0.85);
+    border: 1px solid rgba(45, 36, 24, 0.1);
+    border-radius: 16px;
+    padding: 12px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .sug-card:hover {
+    transform: translateY(-3px) rotate(-1deg);
+    border-color: var(--saffron);
+    background: rgba(254, 252, 246, 1);
+    box-shadow: 0 6px 14px rgba(45, 36, 24, 0.12);
+  }
+  .sug-card.low::before {
+    content: 'LOW';
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 7px;
+    letter-spacing: 0.1em;
+    background: var(--saffron-deep);
+    color: var(--cream);
+    padding: 2px 5px;
+    border-radius: 100px;
+  }
+  .sug-card.out::before {
+    content: 'OUT';
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 7px;
+    letter-spacing: 0.1em;
+    background: var(--terracotta);
+    color: var(--cream);
+    padding: 2px 5px;
+    border-radius: 100px;
+  }
+
+  .sug-card-emoji {
+    font-size: 28px;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .sug-card-name {
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+
+  .sug-card-reason {
+    font-family: 'DM Mono', monospace;
+    font-size: 7px;
+    letter-spacing: 0.05em;
+    color: var(--clay);
+    text-transform: uppercase;
+  }
+
+  /* Smart tip */
+  .smart-tip {
+    background: linear-gradient(135deg, #3d4f33 0%, #4a5a3e 100%);
+    color: var(--cream);
+    border-radius: 20px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .smart-tip::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--gold-soft) 0%, transparent 70%);
+    opacity: 0.3;
+  }
+
+  .tip-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+
+  .tip-text {
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.1;
+    flex: 1;
+    position: relative;
+  }
+  .tip-text strong { color: var(--gold-soft); font-weight: 700; }
+
+  /* Bottom action */
+  .grocery-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0 24px;
+    margin-top: 16px;
+  }
+
+  .hand-btn {
+    padding: 14px;
+    border-radius: 100px;
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .hand-btn.primary {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .hand-btn.primary:hover { background: var(--saffron-deep); transform: rotate(-1deg); }
+  .hand-btn.outline {
+    background: transparent;
+    color: var(--ink);
+    border: 2px dashed var(--ink);
+  }
+  .hand-btn.outline:hover { background: var(--ink); color: var(--cream); border-style: solid; }
+
+  /* Doodle pen illustration */
+  .pen-doodle {
+    position: absolute;
+    top: -15px;
+    right: 40px;
+    transform: rotate(35deg);
+    z-index: 4;
+    pointer-events: none;
+    filter: drop-shadow(2px 4px 4px rgba(45, 36, 24, 0.25));
+  }
+  /* ========== END GROCERY LIST PAGE ========== */
+
+  /* ========== WEEK PLANNER (all 7 days) ========== */
+  .week-planner {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .day-card {
+    background: var(--ivory);
+    border: 1px solid rgba(45, 36, 24, 0.08);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .day-card.is-today {
+    border-color: var(--ink);
+    box-shadow: 0 4px 14px rgba(45, 36, 24, 0.1);
+  }
+
+  .day-card.is-parva {
+    background: linear-gradient(135deg, #faf1dc 0%, #f5e5c9 100%);
+    border-color: var(--gold);
+  }
+
+  .day-card.is-today.is-parva {
+    border-color: var(--saffron-deep);
+    box-shadow: 0 4px 14px rgba(184, 90, 29, 0.2);
+  }
+
+  .day-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .day-card-header:hover { background: rgba(45, 36, 24, 0.03); }
+
+  .day-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .day-card.is-today .day-badge {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .day-card.is-parva .day-badge {
+    background: linear-gradient(135deg, var(--saffron) 0%, var(--saffron-deep) 100%);
+    color: var(--cream);
+  }
+  .day-card.is-today.is-parva .day-badge {
+    background: linear-gradient(135deg, var(--saffron-deep) 0%, #8b4315 100%);
+  }
+
+  .day-badge-wd {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 2px;
+  }
+
+  .day-badge-num {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  .day-card-info { flex: 1; min-width: 0; }
+
+  .day-card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.1;
+    margin-bottom: 2px;
+  }
+  .day-card-title em {
+    font-style: italic;
+    color: var(--saffron-deep);
+    font-weight: 400;
+  }
+
+  .day-card-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--clay);
+  }
+
+  .parva-chip {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 2px 7px;
+    background: var(--saffron-deep);
+    color: var(--cream);
+    border-radius: 100px;
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+
+  .day-card-stats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .day-mini-meals {
+    display: flex;
+    gap: 3px;
+  }
+
+  .mini-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sage);
+  }
+  .mini-dot.empty { background: rgba(45, 36, 24, 0.15); }
+
+  .chevron {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    color: var(--ink-soft);
+    transition: transform 0.3s;
+    width: 18px;
+    text-align: center;
+  }
+  .day-card.expanded .chevron { transform: rotate(90deg); }
+
+  /* Expandable meal section */
+  .day-card-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .day-card.expanded .day-card-body { max-height: 600px; }
+
+  .day-card-body-inner {
+    padding: 4px 14px 14px;
+    border-top: 1px dashed rgba(45, 36, 24, 0.12);
+    margin-top: 4px;
+  }
+
+  .parva-mini-alert {
+    background: rgba(184, 90, 29, 0.1);
+    border: 1px dashed var(--saffron-deep);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin: 10px 0 6px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .parva-mini-alert .alert-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--saffron-deep);
+    flex-shrink: 0;
+  }
+  .parva-mini-alert .alert-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .parva-mini-alert .alert-text strong { color: var(--saffron-deep); font-weight: 600; }
+
+  .mini-meal-slot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px dashed rgba(45, 36, 24, 0.08);
+  }
+  .mini-meal-slot:last-child { border-bottom: none; }
+
+  .mini-meal-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .mini-meal-info { flex: 1; min-width: 0; }
+  .mini-meal-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 1px;
+  }
+  .mini-meal-name {
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .mini-meal-name em { font-style: italic; color: var(--saffron-deep); font-weight: 300; }
+  .mini-meal-name.empty { opacity: 0.35; font-weight: 400; font-style: italic; }
+
+  .mini-meal-action {
+    background: none;
+    border: 1px solid rgba(45, 36, 24, 0.2);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--ink);
+    transition: all 0.3s;
+    font-size: 12px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .mini-meal-action:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+
+  .day-quick-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(45, 36, 24, 0.08);
+  }
+
+  .quick-btn {
+    flex: 1;
+    padding: 8px;
+    background: transparent;
+    border: 1px solid rgba(45, 36, 24, 0.15);
+    border-radius: 100px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .quick-btn:hover {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+
+  /* Week summary */
+  .week-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    background: var(--ivory);
+    border: 1px solid rgba(45, 36, 24, 0.08);
+    border-radius: 18px;
+    padding: 14px;
+    margin-bottom: 16px;
+  }
+
+  .summary-item {
+    text-align: center;
+    padding: 0 4px;
+  }
+  .summary-item:not(:last-child) {
+    border-right: 1px dashed rgba(45, 36, 24, 0.12);
+  }
+
+  .summary-num {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 3px;
+  }
+  .summary-num em {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-style: normal;
+    color: var(--clay);
+    font-weight: 400;
+  }
+
+  .summary-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--clay);
+  }
+
+  /* ========== END WEEK PLANNER ========== */
+
+  /* Today's Ayurvedic Guidance card */
+  .guidance-card {
+    margin: 16px 24px;
+    background: linear-gradient(135deg, var(--sage-deep) 0%, #3d4f33 100%);
+    border-radius: 24px;
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+    padding: 22px 20px 18px;
+  }
+
+  .guidance-card::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -30px;
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, var(--gold-soft) 0%, transparent 70%);
+    opacity: 0.25;
+    pointer-events: none;
+  }
+
+  .guidance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    position: relative;
+  }
+
+  .guidance-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  .guidance-season {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    background: rgba(230, 197, 106, 0.2);
+    border: 1px solid var(--gold-soft);
+    border-radius: 100px;
+    color: var(--gold-soft);
+  }
+
+  .guidance-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+    position: relative;
+  }
+  .guidance-title em {
+    font-style: italic;
+    color: var(--gold-soft);
+  }
+
+  .guidance-tips {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .guidance-tip {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 10px 12px;
+    background: rgba(254, 252, 246, 0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(254, 252, 246, 0.1);
+    border-radius: 12px;
+  }
+
+  .guidance-bullet {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(230, 197, 106, 0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  .guidance-tip-text {
+    flex: 1;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    line-height: 1.35;
+    opacity: 0.95;
+  }
+  .guidance-tip-text strong {
+    font-weight: 600;
+    color: var(--gold-soft);
+  }
+
+  .guidance-quote {
+    border-top: 1px dashed rgba(254, 252, 246, 0.2);
+    padding-top: 12px;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 13px;
+    line-height: 1.3;
+    opacity: 0.75;
+    position: relative;
+  }
+  .guidance-quote-src {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 4px;
+    opacity: 0.7;
+    font-style: normal;
+  }
+  /* ========== END GUIDANCE CARD ========== */
+
+  /* Toast for click feedback */
+  .toast {
+    position: absolute;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--cream);
+    padding: 12px 20px;
+    border-radius: 100px;
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    z-index: 300;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="screen" id="screen">
+
+    <!-- STATUS BAR -->
+    <div class="status-bar">
+      <span>9:41</span>
+      <div class="right">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 22h20v-2H2v2zm0-4h20v-2H2v2zm0-4h20v-2H2v2zm0-4h20V8H2v2zm0-6v2h20V4H2z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+      </div>
+    </div>
+
+    <!-- HAMBURGER MENU OVERLAY -->
+    <div class="menu-overlay" id="menuOverlay">
+      <button class="menu-close" onclick="toggleMenu()">×</button>
+      <div class="menu-eyebrow">— Navigate</div>
+      <ul class="menu-list">
+        <li class="menu-link" onclick="goTo('home')">
+          <span class="menu-link-text">home</span>
+          <span class="menu-link-num">01</span>
+        </li>
+        <li class="menu-link" onclick="goTo('fridge')">
+          <span class="menu-link-text">in my <em>refrigerator</em></span>
+          <span class="menu-link-num">02</span>
+        </li>
+        <li class="menu-link" onclick="goTo('calendar')">
+          <span class="menu-link-text">weekly <em>calendar</em></span>
+          <span class="menu-link-num">03</span>
+        </li>
+        <li class="menu-link" onclick="goTo('recipes')">
+          <span class="menu-link-text">jain <em>recipes</em></span>
+          <span class="menu-link-num">04</span>
+        </li>
+        <li class="menu-link" onclick="goTo('login')">
+          <span class="menu-link-text">my <em>profile</em></span>
+          <span class="menu-link-num">05</span>
+        </li>
+        <li class="menu-link" onclick="goTo('grocery')">
+          <span class="menu-link-text">grocery <em>list</em></span>
+          <span class="menu-link-num">06</span>
+        </li>
+        <li class="menu-link" onclick="showToast('Daily wisdom unlocked')">
+          <span class="menu-link-text">satvic <em>wisdom</em></span>
+          <span class="menu-link-num">07</span>
+        </li>
+      </ul>
+      <div class="menu-footer">
+        Ahimsa Paramo Dharma<br>
+        Non-violence is the highest virtue.<br><br>
+        v1.0.0 — Made with mindfulness.
+      </div>
+    </div>
+
+    <!-- ============ HOME PAGE ============ -->
+    <div class="page active" id="page-home">
+
+      <!-- Header -->
+      <div class="header">
+        <div class="logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M16 4 C12 8, 8 12, 8 18 C8 23, 12 28, 16 28 C20 28, 24 23, 24 18 C24 12, 20 8, 16 4 Z" fill="#d97732"/>
+              <path d="M16 4 C18 10, 18 16, 16 22" stroke="#faf6ec" stroke-width="0.8" fill="none"/>
+              <circle cx="16" cy="22" r="2" fill="#faf6ec"/>
+            </svg>
+          </div>
+          <span class="logo-text">ahi<em>m</em>sa</span>
+        </div>
+        <button class="menu-btn" onclick="toggleMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-eyebrow">good morning, riya</div>
+        <h1 class="hero-title">Balanced body,<br><em>mindful</em> soul.</h1>
+        <p class="hero-sub">A holistic wellness companion rooted in Jain values and ayurvedic wisdom — track your body, honor your tradition, feel your best.</p>
+        <div class="cta-row">
+          <button class="cta cta-primary" onclick="goTo('calendar')">Plan my week →</button>
+          <button class="cta cta-secondary" onclick="goTo('recipes')">Recipes</button>
+        </div>
+      </div>
+
+      <!-- Dashboard -->
+      <div class="dashboard">
+
+        <!-- TITHI ALERT BANNER -->
+        <div class="tithi-banner" onclick="goTo('calendar')">
+          <div class="tithi-icon">
+            <div class="moon-phase"></div>
+          </div>
+          <div class="tithi-content">
+            <div class="tithi-label">— tomorrow · parva tithi</div>
+            <div class="tithi-name">Vaishakh Sud <em>Pacham</em></div>
+            <div class="tithi-msg">Lilotri tyag — give up all green & leafy vegetables.</div>
+          </div>
+          <div class="tithi-arrow">→</div>
+        </div>
+
+        <div class="section-label">
+          <span>— Your wellness today</span>
+          <span>day 47</span>
+        </div>
+
+        <!-- Progress card -->
+        <div class="progress-card">
+          <div class="progress-header">
+            <div>
+              <div class="progress-name">Mindful Eater</div>
+              <div class="progress-level">Level VII <em>/ XII</em></div>
+            </div>
+            <div class="level-badge">
+              <span>★</span> Sattva Adept
+            </div>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-meta">
+              <span>2,940 / 4,000 punya</span>
+              <span>73%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FUN NUTRITION TRACKER -->
+        <div class="nutrition-card">
+          <div class="nutrition-header">
+            <div>
+              <div class="nutrition-title">fuel <em>today</em></div>
+              <div class="nutrition-sub">— calories · protein · mindfulness</div>
+            </div>
+            <div class="streak-fire">🔥 12 day streak</div>
+          </div>
+
+          <!-- Dual progress rings -->
+          <div class="rings-wrap">
+            <div class="ring-container">
+              <svg class="ring-svg" viewBox="0 0 120 120">
+                <defs>
+                  <linearGradient id="calorieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#d97732"/>
+                    <stop offset="100%" stop-color="#e6c56a"/>
+                  </linearGradient>
+                  <linearGradient id="proteinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#4a5a3e"/>
+                    <stop offset="100%" stop-color="#aab59c"/>
+                  </linearGradient>
+                </defs>
+                <!-- Outer ring: calories -->
+                <circle class="ring-track" cx="60" cy="60" r="52"/>
+                <circle class="ring-fill calorie" cx="60" cy="60" r="52"
+                  stroke-dasharray="326.7" stroke-dashoffset="88.2"/>
+                <!-- Inner ring: protein -->
+                <circle class="ring-track" cx="60" cy="60" r="36" stroke-width="8"/>
+                <circle class="ring-fill protein" cx="60" cy="60" r="36"
+                  stroke-dasharray="226.2" stroke-dashoffset="95.0" stroke-width="8"/>
+              </svg>
+              <div class="ring-center">
+                <div class="ring-emoji">🌾</div>
+                <div class="ring-big">73<em>%</em></div>
+                <div class="ring-small">on track</div>
+              </div>
+            </div>
+
+            <div class="nutrition-metrics">
+              <div class="metric-row">
+                <div class="metric-head">
+                  <span class="metric-label"><span class="metric-dot cal"></span> calories</span>
+                  <span class="metric-val">1,420<em>/1,950</em></span>
+                </div>
+                <div class="metric-bar">
+                  <div class="metric-bar-fill cal" style="width: 73%;"></div>
+                </div>
+              </div>
+
+              <div class="metric-row">
+                <div class="metric-head">
+                  <span class="metric-label"><span class="metric-dot prot"></span> protein</span>
+                  <span class="metric-val">38g<em>/60g</em></span>
+                </div>
+                <div class="metric-bar">
+                  <div class="metric-bar-fill prot" style="width: 63%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fun fact -->
+          <div class="fun-fact">
+            <span class="fun-emoji">🌱</span>
+            <div class="fun-text">Add <strong>22g more protein</strong> — that's about a bowl of moong dal or 3 tbsp peanuts. Your body will thank you!</div>
+          </div>
+
+          <!-- Jain protein sources -->
+          <div class="protein-sources">
+            <div class="sources-label">— today's protein sources</div>
+            <div class="sources-grid">
+              <div class="source-chip" onclick="showToast('Moong dal · 9g protein')">
+                <div class="source-emoji">🫘</div>
+                <div class="source-name">Moong</div>
+                <div class="source-grams">9g</div>
+              </div>
+              <div class="source-chip" onclick="showToast('Peanuts · 8g protein')">
+                <div class="source-emoji">🥜</div>
+                <div class="source-name">Peanuts</div>
+                <div class="source-grams">8g</div>
+              </div>
+              <div class="source-chip" onclick="showToast('Milk · 7g protein')">
+                <div class="source-emoji">🥛</div>
+                <div class="source-name">Milk</div>
+                <div class="source-grams">7g</div>
+              </div>
+              <div class="source-chip" onclick="showToast('Paneer · 14g protein')">
+                <div class="source-emoji">🧀</div>
+                <div class="source-name">Paneer</div>
+                <div class="source-grams">14g</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon sage">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
+            </div>
+            <div class="stat-value">12<em>days</em></div>
+            <div class="stat-label">— satvic streak</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon gold">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <div class="stat-value">23<em>recipes</em></div>
+            <div class="stat-label">— tried this month</div>
+          </div>
+        </div>
+
+        <!-- Today's meals -->
+        <div class="meals-card">
+          <div class="meals-header">
+            <h3 class="meals-title">today's <em>meals</em></h3>
+            <button class="add-btn" onclick="showToast('Add meal opened')">+</button>
+          </div>
+          <div class="meal-item">
+            <div class="meal-time">☀</div>
+            <div class="meal-info">
+              <div class="meal-name">Poha with peanuts</div>
+              <div class="meal-detail">— breakfast · 8:30 am</div>
+            </div>
+            <div class="meal-nutrition">
+              <div class="meal-cal">280 kcal</div>
+              <div class="meal-protein">9g protein</div>
+            </div>
+          </div>
+          <div class="meal-item">
+            <div class="meal-time">◐</div>
+            <div class="meal-info">
+              <div class="meal-name">Khichdi & ghee</div>
+              <div class="meal-detail">— lunch · 1:15 pm</div>
+            </div>
+            <div class="meal-nutrition">
+              <div class="meal-cal">540 kcal</div>
+              <div class="meal-protein">16g protein</div>
+            </div>
+          </div>
+          <div class="meal-item">
+            <div class="meal-time">◑</div>
+            <div class="meal-info">
+              <div class="meal-name">Moong dal soup</div>
+              <div class="meal-detail">— evening · 5:00 pm</div>
+            </div>
+            <div class="meal-nutrition">
+              <div class="meal-cal">180 kcal</div>
+              <div class="meal-protein">13g protein</div>
+            </div>
+          </div>
+          <div class="meal-item">
+            <div class="meal-time">☾</div>
+            <div class="meal-info">
+              <div class="meal-name" style="opacity: 0.5;">Dinner pending</div>
+              <div class="meal-detail">— before sunset (6:42 pm)</div>
+            </div>
+            <div class="meal-nutrition">
+              <div class="meal-cal" style="opacity: 0.5;">— —</div>
+              <div class="meal-protein" style="opacity: 0.4;">add 22g</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Today's Ayurvedic Guidance -->
+      <div class="guidance-card">
+        <div class="guidance-header">
+          <div class="guidance-eyebrow">— today's ayurvedic guidance</div>
+          <div class="guidance-season">☀ grishma · summer</div>
+        </div>
+
+        <div class="guidance-title">Balance your <em>Pitta</em> this week.</div>
+
+        <div class="guidance-tips">
+          <div class="guidance-tip">
+            <div class="guidance-bullet">01</div>
+            <div class="guidance-tip-text">Favor <strong>cooling, sweet, and bitter</strong> tastes — bottle gourd, coconut water, fresh coriander, ghee.</div>
+          </div>
+          <div class="guidance-tip">
+            <div class="guidance-bullet">02</div>
+            <div class="guidance-tip-text">Sip <strong>coriander-fennel water</strong> at noon to calm digestion and reduce inner heat.</div>
+          </div>
+          <div class="guidance-tip">
+            <div class="guidance-bullet">03</div>
+            <div class="guidance-tip-text">Finish your last meal before sunset (<strong>6:42 pm today</strong>) — align with your body's natural rhythm.</div>
+          </div>
+        </div>
+
+        <div class="guidance-quote">
+          "Ahimsa paramo dharma" — non-violence toward all beings, including your own body.
+          <span class="guidance-quote-src">— mahavira</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ WEEKLY CALENDAR PAGE ============ -->
+    <div class="page" id="page-calendar">
+      <div class="header">
+        <div class="logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M16 4 C12 8, 8 12, 8 18 C8 23, 12 28, 16 28 C20 28, 24 23, 24 18 C24 12, 20 8, 16 4 Z" fill="#d97732"/>
+              <path d="M16 4 C18 10, 18 16, 16 22" stroke="#faf6ec" stroke-width="0.8" fill="none"/>
+              <circle cx="16" cy="22" r="2" fill="#faf6ec"/>
+            </svg>
+          </div>
+          <span class="logo-text">ahi<em>m</em>sa</span>
+        </div>
+        <button class="menu-btn" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <div class="page-hero">
+        <div class="page-eyebrow">page 03</div>
+        <h1 class="page-title">weekly <em>food</em><br>calendar.</h1>
+        <p class="page-desc">Plan balanced meals for the week — honoring ayurvedic seasonal wisdom and Jain parva tithi observances.</p>
+      </div>
+
+      <div class="calendar-container">
+
+        <!-- Tithi alert -->
+        <div class="tithi-banner" style="margin: 0 0 16px;" onclick="showToast('Reminder snoozed')">
+          <div class="tithi-icon">
+            <div class="moon-phase"></div>
+          </div>
+          <div class="tithi-content">
+            <div class="tithi-label">— upcoming parva · in 1 day</div>
+            <div class="tithi-name">Vaishakh Sud <em>Pacham</em></div>
+            <div class="tithi-msg">Lilotri tyag — no green leafy vegetables this day.</div>
+          </div>
+          <div class="tithi-arrow">🔔</div>
+        </div>
+
+        <!-- Week navigation -->
+        <div class="week-nav">
+          <div class="week-range">Apr 20 — <em>26</em></div>
+          <div class="week-arrows">
+            <button class="week-arrow" onclick="showToast('Previous week')">‹</button>
+            <button class="week-arrow" onclick="showToast('Next week')">›</button>
+          </div>
+        </div>
+
+        <!-- Week summary -->
+        <div class="week-summary">
+          <div class="summary-item">
+            <div class="summary-num">18<em>/28</em></div>
+            <div class="summary-label">meals planned</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-num">2</div>
+            <div class="summary-label">parva tithis</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-num">~9,8<em>k kcal</em></div>
+            <div class="summary-label">week total</div>
+          </div>
+        </div>
+
+        <!-- All 7 days as expandable cards -->
+        <div class="week-planner">
+
+          <!-- Monday -->
+          <div class="day-card">
+            <div class="day-card-header" onclick="toggleDayCard(this)">
+              <div class="day-badge">
+                <div class="day-badge-wd">Mon</div>
+                <div class="day-badge-num">20</div>
+              </div>
+              <div class="day-card-info">
+                <div class="day-card-title">Monday, <em>April 20</em></div>
+                <div class="day-card-sub">— 3 meals planned · 1,680 kcal</div>
+              </div>
+              <div class="day-card-stats">
+                <div class="day-mini-meals">
+                  <span class="mini-dot"></span>
+                  <span class="mini-dot"></span>
+                  <span class="mini-dot"></span>
+                  <span class="mini-dot empty"></span>
+                </div>
+                <span class="chevron">›</span>
+              </div>
+            </div>
+            <div class="day-card-body">
+              <div class="day-card-body-inner">
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">☀</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— breakfast</div>
+                    <div class="mini-meal-name">Thepla & <em>curd</em></div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Edit breakfast')">✎</button>
+                </div>
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">◐</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— lunch</div>
+                    <div class="mini-meal-name">Dal, bhaat, <em>bhindi</em></div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Edit lunch')">✎</button>
+                </div>
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">◑</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— evening</div>
+                    <div class="mini-meal-name">Roasted <em>makhana</em></div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Edit evening')">✎</button>
+                </div>
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">☾</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— dinner · before sunset</div>
+                    <div class="mini-meal-name empty">tap to plan dinner</div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Add dinner')">+</button>
+                </div>
+                <div class="day-quick-actions">
+                  <button class="quick-btn" onclick="event.stopPropagation(); showToast('Copied to next day')">copy →</button>
+                  <button class="quick-btn" onclick="event.stopPropagation(); showToast('Auto-planned')">auto-plan</button>
+                  <button class="quick-btn" onclick="event.stopPropagation(); showToast('Cleared')">clear</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tuesday -->
+          <div class="day-card">
+            <div class="day-card-header" onclick="toggleDayCard(this)">
+              <div class="day-badge">
+                <div class="day-badge-wd">Tue</div>
+                <div class="day-badge-num">21</div>
+              </div>
+              <div class="day-card-info">
+                <div class="day-card-title">Tuesday, <em>April 21</em></div>
+                <div class="day-card-sub">— 3 meals planned · 1,420 kcal</div>
+              </div>
+              <div class="day-card-stats">
+                <div class="day-mini-meals">
+                  <span class="mini-dot"></span>
+                  <span class="mini-dot"></span>
+                  <span class="mini-dot"></span>
+                  <span class="mini-dot empty"></span>
+                </div>
+                <span class="chevron">›</span>
+              </div>
+            </div>
+            <div class="day-card-body">
+              <div class="day-card-body-inner">
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">☀</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— breakfast</div>
+                    <div class="mini-meal-name">Upma with <em>peanuts</em></div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Edit breakfast')">✎</button>
+                </div>
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">◐</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— lunch</div>
+                    <div class="mini-meal-name">Kadhi & <em>rice</em></div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Edit lunch')">✎</button>
+                </div>
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">◑</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— evening</div>
+                    <div class="mini-meal-name">Moong chaat</div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Edit evening')">✎</button>
+                </div>
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">☾</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— dinner · before sunset</div>
+                    <div class="mini-meal-name empty">tap to plan dinner</div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Add dinner')">+</button>
+                </div>
+                <div class="day-quick-actions">
+                  <button class="quick-btn" onclick="event.stopPropagation(); showToast('Copied to next day')">copy →</button>
+                  <button class="quick-btn" onclick="event.stopPropagation(); showToast('Auto-planned')">auto-plan</button>
+                  <button class="quick-btn" onclick="event.stopPropagation(); showToast('Cleared')">clear</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wednesday (today) -->
+          <div class="day-card is-today expanded">
+            <div class="day-card-header" onclick="toggleDayCard(this)">
+              <div class="day-badge">
+                <div class="day-badge-wd">Wed</div>
+                <div class="day-badge-num">22</div>
+              </div>
+              <div class="day-card-info">
+                <div class="day-card-title">Wednesday, <em>April 22</em></div>
+                <div class="day-card-sub">— today · 3 meals planned · 1,420 kcal</div>
+              </div>
+              <div class="day-card-stats">
+                <div class="day-mini-meals">
+                  <span class="mini-dot"></span>
+                  <span class="mini-dot"></span>
+                  <span class="mini-dot"></span>
+                  <span class="mini-dot empty"></span>
+                </div>
+                <span class="chevron">›</span>
+              </div>
+            </div>
+            <div class="day-card-body">
+              <div class="day-card-body-inner">
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">☀</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— breakfast · 8:30 am</div>
+                    <div class="mini-meal-name">Poha with <em>peanuts</em></div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Edit breakfast')">✎</button>
+                </div>
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">◐</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— lunch · 1:00 pm</div>
+                    <div class="mini-meal-name">Khichdi & <em>ghee</em></div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Edit lunch')">✎</button>
+                </div>
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">◑</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— evening · 5:00 pm</div>
+                    <div class="mini-meal-name">Moong dal <em>soup</em></div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Edit evening')">✎</button>
+                </div>
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">☾</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— dinner · before sunset (6:42pm)</div>
+                    <div class="mini-meal-name empty">tap to plan dinner</div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Add dinner')">+</button>
+                </div>
+                <div class="day-quick-actions">
+                  <button class="quick-btn" onclick="event.stopPropagation(); showToast('Copied to next day')">copy →</button>
+                  <button class="quick-btn" onclick="event.stopPropagation(); showToast('Auto-planned')">auto-plan</button>
+                  <button class="quick-btn" onclick="event.stopPropagation(); showToast('Cleared')">clear</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thursday - PARVA -->
+          <div class="day-card is-parva">
+            <div class="day-card-header" onclick="toggleDayCard(this)">
+              <div class="day-badge">
+                <div class="day-badge-wd">Thu</div>
+                <div class="day-badge-num">23</div>
+              </div>
+              <div class="day-card-info">
+                <div class="day-card-title">Thursday, <em>April 23</em> <span class="parva-chip">parva</span></div>
+                <div class="day-card-sub">— lilotri tyag · avoid green veg</div>
+              </div>
+              <div class="day-card-stats">
+                <div class="day-mini-meals">
+                  <span class="mini-dot"></span>
+                  <span class="mini-dot"></span>
+                  <span class="mini-dot empty"></span>
+                  <span class="mini-dot empty"></span>
+                </div>
+                <span class="chevron">›</span>
+              </div>
+            </div>
+            <div class="day-card-body">
+              <div class="day-card-body-inner">
+                <div class="parva-mini-alert">
+                  <span class="alert-dot"></span>
+                  <div class="alert-text"><strong>Lilotri tyag.</strong> No green or leafy vegetables today. Suggested: kathol, khakhra, bhakhri, curd, dry sabji.</div>
+                </div>
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">☀</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— breakfast</div>
+                    <div class="mini-meal-name">Khakhra & <em>athanu</em></div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Edit breakfast')">✎</button>
+                </div>
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">◐</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— lunch</div>
+                    <div class="mini-meal-name">Urad dal & <em>bhakhri</em></div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Edit lunch')">✎</button>
+                </div>
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">◑</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— evening</div>
+                    <div class="mini-meal-name empty">plan tithi-safe snack</div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Add snack')">+</button>
+                </div>
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">☾</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— dinner · before sunset</div>
+                    <div class="mini-meal-name empty">tap to plan dinner</div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Add dinner')">+</button>
+                </div>
+                <div class="day-quick-actions">
+                  <button class="quick-btn" onclick="event.stopPropagation(); showToast('Tithi-safe recipes loaded')">tithi recipes</button>
+                  <button class="quick-btn" onclick="event.stopPropagation(); showToast('Auto-planned')">auto-plan</button>
+                  <button class="quick-btn" onclick="event.stopPropagation(); showToast('Cleared')">clear</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Friday -->
+          <div class="day-card">
+            <div class="day-card-header" onclick="toggleDayCard(this)">
+              <div class="day-badge">
+                <div class="day-badge-wd">Fri</div>
+                <div class="day-badge-num">24</div>
+              </div>
+              <div class="day-card-info">
+                <div class="day-card-title">Friday, <em>April 24</em></div>
+                <div class="day-card-sub">— not yet planned</div>
+              </div>
+              <div class="day-card-stats">
+                <div class="day-mini-meals">
+                  <span class="mini-dot empty"></span>
+                  <span class="mini-dot empty"></span>
+                  <span class="mini-dot empty"></span>
+                  <span class="mini-dot empty"></span>
+                </div>
+                <span class="chevron">›</span>
+              </div>
+            </div>
+            <div class="day-card-body">
+              <div class="day-card-body-inner">
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">☀</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— breakfast</div>
+                    <div class="mini-meal-name empty">tap to plan</div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Add breakfast')">+</button>
+                </div>
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">◐</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— lunch</div>
+                    <div class="mini-meal-name empty">tap to plan</div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Add lunch')">+</button>
+                </div>
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">◑</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— evening</div>
+                    <div class="mini-meal-name empty">tap to plan</div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Add evening')">+</button>
+                </div>
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">☾</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— dinner · before sunset</div>
+                    <div class="mini-meal-name empty">tap to plan</div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Add dinner')">+</button>
+                </div>
+                <div class="day-quick-actions">
+                  <button class="quick-btn" onclick="event.stopPropagation(); showToast('Copied from Wed')">← copy from</button>
+                  <button class="quick-btn" onclick="event.stopPropagation(); showToast('Auto-planned')">auto-plan</button>
+                  <button class="quick-btn" onclick="event.stopPropagation(); showToast('Cleared')">clear</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Saturday -->
+          <div class="day-card">
+            <div class="day-card-header" onclick="toggleDayCard(this)">
+              <div class="day-badge">
+                <div class="day-badge-wd">Sat</div>
+                <div class="day-badge-num">25</div>
+              </div>
+              <div class="day-card-info">
+                <div class="day-card-title">Saturday, <em>April 25</em></div>
+                <div class="day-card-sub">— not yet planned</div>
+              </div>
+              <div class="day-card-stats">
+                <div class="day-mini-meals">
+                  <span class="mini-dot empty"></span>
+                  <span class="mini-dot empty"></span>
+                  <span class="mini-dot empty"></span>
+                  <span class="mini-dot empty"></span>
+                </div>
+                <span class="chevron">›</span>
+              </div>
+            </div>
+            <div class="day-card-body">
+              <div class="day-card-body-inner">
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">☀</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— breakfast</div>
+                    <div class="mini-meal-name empty">tap to plan</div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Add breakfast')">+</button>
+                </div>
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">◐</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— lunch</div>
+                    <div class="mini-meal-name empty">tap to plan</div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Add lunch')">+</button>
+                </div>
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">◑</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— evening</div>
+                    <div class="mini-meal-name empty">tap to plan</div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Add evening')">+</button>
+                </div>
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">☾</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— dinner · before sunset</div>
+                    <div class="mini-meal-name empty">tap to plan</div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Add dinner')">+</button>
+                </div>
+                <div class="day-quick-actions">
+                  <button class="quick-btn" onclick="event.stopPropagation(); showToast('Copied from Wed')">← copy from</button>
+                  <button class="quick-btn" onclick="event.stopPropagation(); showToast('Auto-planned')">auto-plan</button>
+                  <button class="quick-btn" onclick="event.stopPropagation(); showToast('Cleared')">clear</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sunday - PARVA -->
+          <div class="day-card is-parva">
+            <div class="day-card-header" onclick="toggleDayCard(this)">
+              <div class="day-badge">
+                <div class="day-badge-wd">Sun</div>
+                <div class="day-badge-num">26</div>
+              </div>
+              <div class="day-card-info">
+                <div class="day-card-title">Sunday, <em>April 26</em> <span class="parva-chip">parva</span></div>
+                <div class="day-card-sub">— lilotri tyag · avoid green veg</div>
+              </div>
+              <div class="day-card-stats">
+                <div class="day-mini-meals">
+                  <span class="mini-dot empty"></span>
+                  <span class="mini-dot empty"></span>
+                  <span class="mini-dot empty"></span>
+                  <span class="mini-dot empty"></span>
+                </div>
+                <span class="chevron">›</span>
+              </div>
+            </div>
+            <div class="day-card-body">
+              <div class="day-card-body-inner">
+                <div class="parva-mini-alert">
+                  <span class="alert-dot"></span>
+                  <div class="alert-text"><strong>Lilotri tyag.</strong> No green or leafy vegetables today. Posaha & upvas day for many families.</div>
+                </div>
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">☀</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— breakfast</div>
+                    <div class="mini-meal-name empty">tap to plan tithi-safe</div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Add breakfast')">+</button>
+                </div>
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">◐</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— lunch</div>
+                    <div class="mini-meal-name empty">tap to plan tithi-safe</div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Add lunch')">+</button>
+                </div>
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">◑</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— evening</div>
+                    <div class="mini-meal-name empty">tap to plan tithi-safe</div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Add evening')">+</button>
+                </div>
+                <div class="mini-meal-slot">
+                  <div class="mini-meal-icon">☾</div>
+                  <div class="mini-meal-info">
+                    <div class="mini-meal-label">— dinner · before sunset</div>
+                    <div class="mini-meal-name empty">tap to plan tithi-safe</div>
+                  </div>
+                  <button class="mini-meal-action" onclick="showToast('Add dinner')">+</button>
+                </div>
+                <div class="day-quick-actions">
+                  <button class="quick-btn" onclick="event.stopPropagation(); showToast('Tithi-safe recipes loaded')">tithi recipes</button>
+                  <button class="quick-btn" onclick="event.stopPropagation(); showToast('Auto-planned')">auto-plan</button>
+                  <button class="quick-btn" onclick="event.stopPropagation(); showToast('Cleared')">clear</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Upcoming parva tithis -->
+        <div class="upcoming-tithis">
+          <div class="section-label">
+            <span>— Upcoming parva tithis</span>
+            <span>auto-remind</span>
+          </div>
+          <div class="upcoming-list">
+            <div class="upcoming-item">
+              <div class="upcoming-date special">
+                <div class="upcoming-date-num">23</div>
+                <div class="upcoming-date-mon">apr</div>
+              </div>
+              <div class="upcoming-info">
+                <div class="upcoming-tithi-name">Sud <em>Pacham</em> · lilotri tyag</div>
+                <div class="upcoming-meta">tomorrow · notify 6:00 pm today</div>
+              </div>
+              <button class="bell-toggle" onclick="toggleBell(this)"></button>
+            </div>
+            <div class="upcoming-item">
+              <div class="upcoming-date special">
+                <div class="upcoming-date-num">26</div>
+                <div class="upcoming-date-mon">apr</div>
+              </div>
+              <div class="upcoming-info">
+                <div class="upcoming-tithi-name">Sud <em>Ashtami</em> · lilotri tyag</div>
+                <div class="upcoming-meta">in 4 days · notify evening before</div>
+              </div>
+              <button class="bell-toggle" onclick="toggleBell(this)"></button>
+            </div>
+            <div class="upcoming-item">
+              <div class="upcoming-date special">
+                <div class="upcoming-date-num">02</div>
+                <div class="upcoming-date-mon">may</div>
+              </div>
+              <div class="upcoming-info">
+                <div class="upcoming-tithi-name">Sud <em>Chaudas</em> · lilotri tyag</div>
+                <div class="upcoming-meta">in 10 days · posaha day</div>
+              </div>
+              <button class="bell-toggle" onclick="toggleBell(this)"></button>
+            </div>
+            <div class="upcoming-item">
+              <div class="upcoming-date special">
+                <div class="upcoming-date-num">09</div>
+                <div class="upcoming-date-mon">may</div>
+              </div>
+              <div class="upcoming-info">
+                <div class="upcoming-tithi-name">Vad <em>Ashtami</em> · lilotri tyag</div>
+                <div class="upcoming-meta">in 17 days · notify evening before</div>
+              </div>
+              <button class="bell-toggle" onclick="toggleBell(this)"></button>
+            </div>
+            <div class="upcoming-item">
+              <div class="upcoming-date special">
+                <div class="upcoming-date-num">15</div>
+                <div class="upcoming-date-mon">may</div>
+              </div>
+              <div class="upcoming-info">
+                <div class="upcoming-tithi-name">Vad <em>Chaudas</em> · lilotri tyag</div>
+                <div class="upcoming-meta">in 23 days · posaha day</div>
+              </div>
+              <button class="bell-toggle off" onclick="toggleBell(this)"></button>
+            </div>
+          </div>
+        </div>
+
+        <button class="cta cta-primary" style="width: 100%;" onclick="showToast('Weekly meal plan generated')">
+          Auto-plan my week →
+        </button>
+      </div>
+    </div>
+
+    <!-- ============ REFRIGERATOR PAGE ============ -->
+    <div class="page" id="page-fridge">
+      <div class="header">
+        <div class="logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M16 4 C12 8, 8 12, 8 18 C8 23, 12 28, 16 28 C20 28, 24 23, 24 18 C24 12, 20 8, 16 4 Z" fill="#d97732"/>
+              <path d="M16 4 C18 10, 18 16, 16 22" stroke="#faf6ec" stroke-width="0.8" fill="none"/>
+              <circle cx="16" cy="22" r="2" fill="#faf6ec"/>
+            </svg>
+          </div>
+          <span class="logo-text">ahi<em>m</em>sa</span>
+        </div>
+        <button class="menu-btn" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <div class="page-hero">
+        <div class="page-eyebrow">page 04</div>
+        <h1 class="page-title">in my <em>refrigerator</em></h1>
+        <p class="page-desc">Snap a photo or log manually — we'll keep track of what's fresh, what's running low, and what to cook.</p>
+      </div>
+
+      <div class="fridge-container">
+        <!-- Visual fridge -->
+        <div class="fridge-visual">
+          <div class="fridge">
+            <div class="fridge-light"></div>
+            <div class="fridge-shelf">
+              <div class="fridge-item tall s" title="Spinach"></div>
+              <div class="fridge-item round t" title="Tomatoes"></div>
+              <div class="fridge-item g" title="Ghee jar"></div>
+              <div class="fridge-item tall cream-color" title="Milk"></div>
+              <div class="fridge-item round s" title="Apples"></div>
+            </div>
+            <div class="fridge-shelf">
+              <div class="fridge-item d" title="Coriander"></div>
+              <div class="fridge-item g" title="Lemon"></div>
+              <div class="fridge-item tall c" title="Curd"></div>
+              <div class="fridge-item round t" title="Carrots"></div>
+            </div>
+            <div class="fridge-shelf">
+              <div class="fridge-item s" title="Mint"></div>
+              <div class="fridge-item tall cream-color" title="Paneer"></div>
+              <div class="fridge-item round g" title="Mango"></div>
+              <div class="fridge-item d" title="Beans"></div>
+              <div class="fridge-item c" title="Pickle"></div>
+            </div>
+            <div class="fridge-shelf">
+              <div class="fridge-item tall s" title="Bottle gourd"></div>
+              <div class="fridge-item round t" title="Pomegranate"></div>
+              <div class="fridge-item g" title="Butter"></div>
+            </div>
+            <div class="fridge-handle"></div>
+          </div>
+          <div class="fridge-actions">
+            <button class="fridge-action" onclick="showToast('Camera opened')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+              Snap a pic
+            </button>
+            <button class="fridge-action outline" onclick="showToast('Add item opened')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+              Add manually
+            </button>
+          </div>
+        </div>
+
+        <!-- Inventory -->
+        <div class="inventory-section">
+          <div class="section-label">
+            <span>— Pantry inventory</span>
+            <span>17 items</span>
+          </div>
+          <div class="inventory-grid">
+            <div class="inventory-card">
+              <div class="inv-emoji">🥬</div>
+              <div class="inv-info">
+                <div class="inv-name">Spinach</div>
+                <div class="inv-qty">— 1 bunch · fresh</div>
+              </div>
+              <div class="inv-status"></div>
+            </div>
+            <div class="inventory-card">
+              <div class="inv-emoji">🍅</div>
+              <div class="inv-info">
+                <div class="inv-name">Tomatoes</div>
+                <div class="inv-qty">— 6 pcs · fresh</div>
+              </div>
+              <div class="inv-status"></div>
+            </div>
+            <div class="inventory-card">
+              <div class="inv-emoji">🧈</div>
+              <div class="inv-info">
+                <div class="inv-name">Ghee</div>
+                <div class="inv-qty">— 200g · low</div>
+              </div>
+              <div class="inv-status low"></div>
+            </div>
+            <div class="inventory-card">
+              <div class="inv-emoji">🥛</div>
+              <div class="inv-info">
+                <div class="inv-name">Milk</div>
+                <div class="inv-qty">— 1L · fresh</div>
+              </div>
+              <div class="inv-status"></div>
+            </div>
+            <div class="inventory-card">
+              <div class="inv-emoji">🍋</div>
+              <div class="inv-info">
+                <div class="inv-name">Lemon</div>
+                <div class="inv-qty">— 4 pcs · fresh</div>
+              </div>
+              <div class="inv-status"></div>
+            </div>
+            <div class="inventory-card">
+              <div class="inv-emoji">🌾</div>
+              <div class="inv-info">
+                <div class="inv-name">Moong dal</div>
+                <div class="inv-qty">— 50g · running out</div>
+              </div>
+              <div class="inv-status out"></div>
+            </div>
+            <div class="inventory-card">
+              <div class="inv-emoji">🥒</div>
+              <div class="inv-info">
+                <div class="inv-name">Bottle gourd</div>
+                <div class="inv-qty">— 1 pc · fresh</div>
+              </div>
+              <div class="inv-status"></div>
+            </div>
+            <div class="inventory-card">
+              <div class="inv-emoji">🌶️</div>
+              <div class="inv-info">
+                <div class="inv-name">Green chili</div>
+                <div class="inv-qty">— 100g · low</div>
+              </div>
+              <div class="inv-status low"></div>
+            </div>
+          </div>
+
+          <button class="cta cta-primary" style="width: 100%;" onclick="goTo('grocery')">
+            Generate grocery list →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ RECIPES PAGE ============ -->
+    <div class="page" id="page-recipes">
+      <div class="header">
+        <div class="logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M16 4 C12 8, 8 12, 8 18 C8 23, 12 28, 16 28 C20 28, 24 23, 24 18 C24 12, 20 8, 16 4 Z" fill="#d97732"/>
+              <path d="M16 4 C18 10, 18 16, 16 22" stroke="#faf6ec" stroke-width="0.8" fill="none"/>
+              <circle cx="16" cy="22" r="2" fill="#faf6ec"/>
+            </svg>
+          </div>
+          <span class="logo-text">ahi<em>m</em>sa</span>
+        </div>
+        <button class="menu-btn" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <div class="page-hero">
+        <div class="page-eyebrow">page 05</div>
+        <h1 class="page-title">jain <em>recipes</em>,<br>tuned to <em>you.</em></h1>
+        <p class="page-desc">Curated from your body analysis — sattvic, root-vegetable-free, and made with what's already in your kitchen.</p>
+      </div>
+
+      <div class="recipes-container">
+        <!-- Body analysis -->
+        <div class="body-analysis">
+          <div class="dosha-label">— your dosha today</div>
+          <div class="dosha-name">Pitta-Vata</div>
+          <div class="dosha-tip">Favor cooling, grounding meals. Avoid spicy, oily, or fermented foods this week. Drink coriander water at noon.</div>
+        </div>
+
+        <!-- Filter pills -->
+        <div class="filter-pills">
+          <div class="pill active">All</div>
+          <div class="pill">Breakfast</div>
+          <div class="pill">Lunch</div>
+          <div class="pill">Dinner</div>
+          <div class="pill">No-onion-garlic</div>
+          <div class="pill">Quick</div>
+          <div class="pill">Festival</div>
+        </div>
+
+        <!-- Recipe cards -->
+        <div class="recipe-card" onclick="showToast('Opening recipe...')">
+          <div class="recipe-img warm">
+            <span class="recipe-img-icon">🍲</span>
+            <span class="recipe-tag">Pitta calming</span>
+            <button class="recipe-fav" onclick="event.stopPropagation(); showToast('Saved to favorites')">♡</button>
+          </div>
+          <div class="recipe-content">
+            <h3 class="recipe-name">Bottle gourd <em>khichdi</em></h3>
+            <div class="recipe-meta">
+              <span>○ 30 min</span>
+              <span>○ 320 kcal</span>
+              <span>○ 5 ingredients</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="recipe-card" onclick="showToast('Opening recipe...')">
+          <div class="recipe-img">
+            <span class="recipe-img-icon">🥣</span>
+            <span class="recipe-tag">Sattvic</span>
+            <button class="recipe-fav" onclick="event.stopPropagation(); showToast('Saved to favorites')">♡</button>
+          </div>
+          <div class="recipe-content">
+            <h3 class="recipe-name">Coconut moong <em>soup</em></h3>
+            <div class="recipe-meta">
+              <span>○ 20 min</span>
+              <span>○ 220 kcal</span>
+              <span>○ 6 ingredients</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="recipe-card" onclick="showToast('Opening recipe...')">
+          <div class="recipe-img earth">
+            <span class="recipe-img-icon">🫓</span>
+            <span class="recipe-tag">Vata grounding</span>
+            <button class="recipe-fav" onclick="event.stopPropagation(); showToast('Saved to favorites')">♡</button>
+          </div>
+          <div class="recipe-content">
+            <h3 class="recipe-name">Methi <em>thepla</em></h3>
+            <div class="recipe-meta">
+              <span>○ 25 min</span>
+              <span>○ 180 kcal</span>
+              <span>○ 7 ingredients</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="recipe-card" onclick="showToast('Opening recipe...')">
+          <div class="recipe-img warm">
+            <span class="recipe-img-icon">🥗</span>
+            <span class="recipe-tag">Cooling</span>
+            <button class="recipe-fav" onclick="event.stopPropagation(); showToast('Saved to favorites')">♡</button>
+          </div>
+          <div class="recipe-content">
+            <h3 class="recipe-name">Cucumber raita <em>bowl</em></h3>
+            <div class="recipe-meta">
+              <span>○ 10 min</span>
+              <span>○ 140 kcal</span>
+              <span>○ 4 ingredients</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ GROCERY LIST PAGE (HANDWRITTEN) ============ -->
+    <div class="page" id="page-grocery">
+      <div class="grocery-page-bg">
+
+        <div class="grocery-header">
+          <div class="grocery-title-block">
+            <div class="grocery-kicker">— page 06 · shopping</div>
+            <div class="grocery-title-hand">Grocery <span class="swash">list</span></div>
+          </div>
+          <button class="menu-btn" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+
+        <!-- The notepad -->
+        <div class="notepad">
+          <div class="notepad-tear"></div>
+          <div class="notepad-holes">
+            <div class="hole"></div>
+            <div class="hole"></div>
+            <div class="hole"></div>
+            <div class="hole"></div>
+            <div class="hole"></div>
+          </div>
+
+          <!-- Pen doodle -->
+          <svg class="pen-doodle" width="100" height="100" viewBox="0 0 100 100" fill="none">
+            <defs>
+              <linearGradient id="penBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#d97732"/>
+                <stop offset="100%" stop-color="#b85a1d"/>
+              </linearGradient>
+            </defs>
+            <!-- Pen body -->
+            <rect x="20" y="30" width="70" height="12" rx="2" fill="url(#penBody)"/>
+            <!-- Pen tip -->
+            <polygon points="10,36 20,30 20,42" fill="#2d2418"/>
+            <circle cx="11" cy="36" r="1.5" fill="#1a1410"/>
+            <!-- Pen cap -->
+            <rect x="85" y="28" width="10" height="16" rx="2" fill="#2d2418"/>
+            <!-- Pen clip -->
+            <rect x="70" y="27" width="18" height="3" rx="1" fill="#8b6f4e"/>
+            <!-- Pen grip -->
+            <rect x="20" y="33" width="8" height="6" fill="#2d2418" opacity="0.3"/>
+          </svg>
+
+          <!-- Sticky note with count -->
+          <div class="sticky-note">
+            <div class="sticky-big" id="stickyCount">6</div>
+            <div class="sticky-small">items</div>
+          </div>
+
+          <!-- Date -->
+          <div class="notepad-date">
+            Wed, Apr 22
+            <span class="date-underline"></span>
+          </div>
+
+          <!-- Heading -->
+          <div class="notepad-heading">
+            things <span class="highlight">to buy</span> this week
+          </div>
+
+          <!-- List -->
+          <ul class="grocery-list" id="groceryList">
+            <li class="grocery-item" onclick="toggleGroceryItem(this)">
+              <span class="check-circle"></span>
+              <span class="item-text">Ghee</span>
+              <span class="item-qty">500 ml</span>
+              <button class="item-delete" onclick="event.stopPropagation(); deleteGroceryItem(this)">✕</button>
+            </li>
+            <li class="grocery-item done" onclick="toggleGroceryItem(this)">
+              <span class="check-circle"></span>
+              <span class="item-text">Moong dal</span>
+              <span class="item-qty">1 kg</span>
+              <button class="item-delete" onclick="event.stopPropagation(); deleteGroceryItem(this)">✕</button>
+            </li>
+            <li class="grocery-item" onclick="toggleGroceryItem(this)">
+              <span class="check-circle"></span>
+              <span class="item-text">Green chili</span>
+              <span class="item-qty">100 g</span>
+              <button class="item-delete" onclick="event.stopPropagation(); deleteGroceryItem(this)">✕</button>
+            </li>
+            <li class="grocery-item" onclick="toggleGroceryItem(this)">
+              <span class="check-circle"></span>
+              <span class="item-text">Coriander</span>
+              <span class="item-qty">1 bunch</span>
+              <button class="item-delete" onclick="event.stopPropagation(); deleteGroceryItem(this)">✕</button>
+            </li>
+            <li class="grocery-item done" onclick="toggleGroceryItem(this)">
+              <span class="check-circle"></span>
+              <span class="item-text">Curd</span>
+              <span class="item-qty">500 g</span>
+              <button class="item-delete" onclick="event.stopPropagation(); deleteGroceryItem(this)">✕</button>
+            </li>
+            <li class="grocery-item" onclick="toggleGroceryItem(this)">
+              <span class="check-circle"></span>
+              <span class="item-text">Paneer</span>
+              <span class="item-qty">200 g</span>
+              <button class="item-delete" onclick="event.stopPropagation(); deleteGroceryItem(this)">✕</button>
+            </li>
+          </ul>
+
+          <!-- Add new item -->
+          <div class="add-item-row">
+            <span class="add-circle">+</span>
+            <input type="text" class="hand-input" id="groceryInput"
+              placeholder="add another item..."
+              onkeydown="if(event.key==='Enter') addGroceryItem()">
+          </div>
+
+          <!-- Doodle divider -->
+          <div class="doodle-divider">~ ✿ ~ ✿ ~</div>
+
+          <!-- Note -->
+          <div class="notepad-note">
+            don't forget — stock up before Sun (Ashtami = no greens!)
+          </div>
+        </div>
+
+        <!-- SMART TIP -->
+        <div class="suggestions-wrap">
+          <div class="smart-tip">
+            <span class="tip-icon">💡</span>
+            <div class="tip-text">Your fridge is running low on <strong>ghee & moong dal</strong> — added them above for you ✨</div>
+          </div>
+
+          <div>
+            <div class="suggestions-label">Smart suggestions</div>
+            <div class="suggestions-sub">— tap to add · based on your fridge & recipes</div>
+          </div>
+
+          <!-- Category tabs -->
+          <div class="suggestion-tabs">
+            <div class="sug-tab active" onclick="switchSugTab(this, 'running-low')">
+              <span class="sug-emoji">⚠</span> running low
+            </div>
+            <div class="sug-tab" onclick="switchSugTab(this, 'for-recipes')">
+              <span class="sug-emoji">🍲</span> for recipes
+            </div>
+            <div class="sug-tab" onclick="switchSugTab(this, 'staples')">
+              <span class="sug-emoji">🌾</span> staples
+            </div>
+            <div class="sug-tab" onclick="switchSugTab(this, 'tithi-safe')">
+              <span class="sug-emoji">🌙</span> tithi-safe
+            </div>
+          </div>
+
+          <!-- Suggestion cards (Running low - default) -->
+          <div class="sug-grid" id="sugGrid">
+            <div class="sug-card low" onclick="addSuggestion(this, 'Ghee', '500 ml')">
+              <span class="sug-card-emoji">🧈</span>
+              <div class="sug-card-name">Ghee</div>
+              <div class="sug-card-reason">200g left</div>
+            </div>
+            <div class="sug-card out" onclick="addSuggestion(this, 'Moong dal', '1 kg')">
+              <span class="sug-card-emoji">🫘</span>
+              <div class="sug-card-name">Moong dal</div>
+              <div class="sug-card-reason">out of stock</div>
+            </div>
+            <div class="sug-card low" onclick="addSuggestion(this, 'Green chili', '100g')">
+              <span class="sug-card-emoji">🌶️</span>
+              <div class="sug-card-name">Chili</div>
+              <div class="sug-card-reason">100g left</div>
+            </div>
+            <div class="sug-card" onclick="addSuggestion(this, 'Peanuts', '250g')">
+              <span class="sug-card-emoji">🥜</span>
+              <div class="sug-card-name">Peanuts</div>
+              <div class="sug-card-reason">high protein</div>
+            </div>
+            <div class="sug-card" onclick="addSuggestion(this, 'Atta', '2 kg')">
+              <span class="sug-card-emoji">🌾</span>
+              <div class="sug-card-name">Atta</div>
+              <div class="sug-card-reason">weekly</div>
+            </div>
+            <div class="sug-card" onclick="addSuggestion(this, 'Jaggery', '250g')">
+              <span class="sug-card-emoji">🍯</span>
+              <div class="sug-card-name">Jaggery</div>
+              <div class="sug-card-reason">satvic sweet</div>
+            </div>
+          </div>
+
+          <!-- Actions -->
+        </div>
+
+        <div class="grocery-actions">
+          <button class="hand-btn primary" onclick="showToast('List shared via WhatsApp')">
+            📤 Share list
+          </button>
+          <button class="hand-btn outline" onclick="showToast('Saved as PDF')">
+            💾 Save
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ LOGIN / ONBOARDING PAGE ============ -->
+    <div class="page" id="page-login">
+      <div class="login-page">
+        <div class="login-header">
+          <div class="login-eyebrow">— Step 02 of 04 · Onboarding</div>
+          <h1 class="login-title">Tell us <em>about you.</em></h1>
+          <p class="login-sub">We'll craft a sattvic, ayurvedic plan that respects your body, your beliefs, and your rhythm.</p>
+        </div>
+
+        <div class="step-indicator">
+          <div class="step-dot active"></div>
+          <div class="step-dot active"></div>
+          <div class="step-dot"></div>
+          <div class="step-dot"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">— Your Name</label>
+          <input type="text" class="form-input" placeholder="Riya Shah" value="Riya Shah">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">— Age</label>
+            <input type="number" class="form-input" placeholder="28" value="28">
+          </div>
+          <div class="form-group">
+            <label class="form-label">— Gender</label>
+            <input type="text" class="form-input" placeholder="Female" value="Female">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">— Eating Habits</label>
+          <div class="chip-group">
+            <div class="chip selected saffron">Strict Jain</div>
+            <div class="chip">No root veg</div>
+            <div class="chip selected saffron">Before sunset</div>
+            <div class="chip">Chaturmas fasting</div>
+            <div class="chip">Ekasana</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">— Health Conditions</label>
+          <div class="chip-group">
+            <div class="chip">Diabetes</div>
+            <div class="chip selected">Acidity</div>
+            <div class="chip">Hypertension</div>
+            <div class="chip">PCOS</div>
+            <div class="chip selected">None major</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">— Daily Goal</label>
+          <div class="chip-group">
+            <div class="chip selected">Mindful eating</div>
+            <div class="chip">Weight balance</div>
+            <div class="chip">Energy</div>
+            <div class="chip">Spiritual</div>
+          </div>
+        </div>
+
+        <button class="submit-btn" onclick="goTo('home'); showToast('Welcome to Ahimsa, Riya')">
+          Continue
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+        </button>
+
+        <div class="login-meta">
+          Already a member? <a href="#" onclick="goTo('home'); return false;">sign in</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-nav">
+      <button class="nav-item active" data-page="home" onclick="goTo('home')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        Home
+      </button>
+      <button class="nav-item" data-page="calendar" onclick="goTo('calendar')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19a2 2 0 002 2h14c1.1 0 2-.9 2-2V5a2 2 0 00-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+        Calendar
+      </button>
+      <button class="nav-item" data-page="fridge" onclick="goTo('fridge')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 2H5c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H6V4h12v7zm-9-1H7V6h2v4z"/></svg>
+        Fridge
+      </button>
+      <button class="nav-item" data-page="recipes" onclick="goTo('recipes')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>
+        Recipes
+      </button>
+      <button class="nav-item" data-page="login" onclick="goTo('login')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        Profile
+      </button>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+  </div>
+</div>
+
+<script>
+  function goTo(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + pageId).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    const navItem = document.querySelector('.nav-item[data-page="' + pageId + '"]');
+    if (navItem) navItem.classList.add('active');
+    document.getElementById('menuOverlay').classList.remove('active');
+    document.getElementById('screen').scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleMenu() {
+    document.getElementById('menuOverlay').classList.toggle('active');
+  }
+
+  function toggleDayCard(header) {
+    const card = header.parentElement;
+    card.classList.toggle('expanded');
+  }
+
+  function toggleBell(btn) {
+    btn.classList.toggle('off');
+    showToast(btn.classList.contains('off') ? 'Reminder off' : 'Reminder on');
+  }
+
+  // ===== GROCERY LIST FUNCTIONS =====
+  function updateStickyCount() {
+    const list = document.getElementById('groceryList');
+    if (!list) return;
+    const total = list.querySelectorAll('.grocery-item').length;
+    const el = document.getElementById('stickyCount');
+    if (el) el.textContent = total;
+  }
+
+  function toggleGroceryItem(item) {
+    item.classList.toggle('done');
+  }
+
+  function deleteGroceryItem(btn) {
+    const item = btn.closest('.grocery-item');
+    item.style.transition = 'all 0.3s';
+    item.style.opacity = '0';
+    item.style.transform = 'translateX(-20px)';
+    setTimeout(() => {
+      item.remove();
+      updateStickyCount();
+    }, 300);
+  }
+
+  function addGroceryItem() {
+    const input = document.getElementById('groceryInput');
+    const text = input.value.trim();
+    if (!text) return;
+    const list = document.getElementById('groceryList');
+    const li = document.createElement('li');
+    li.className = 'grocery-item';
+    li.setAttribute('onclick', 'toggleGroceryItem(this)');
+    li.innerHTML =
+      '<span class="check-circle"></span>' +
+      '<span class="item-text">' + text + '</span>' +
+      '<span class="item-qty"></span>' +
+      '<button class="item-delete" onclick="event.stopPropagation(); deleteGroceryItem(this)">✕</button>';
+    li.style.opacity = '0';
+    li.style.transform = 'translateX(-10px)';
+    list.appendChild(li);
+    setTimeout(() => {
+      li.style.transition = 'all 0.3s';
+      li.style.opacity = '1';
+      li.style.transform = 'translateX(0)';
+    }, 10);
+    input.value = '';
+    updateStickyCount();
+  }
+
+  function addSuggestion(card, name, qty) {
+    const list = document.getElementById('groceryList');
+    const li = document.createElement('li');
+    li.className = 'grocery-item';
+    li.setAttribute('onclick', 'toggleGroceryItem(this)');
+    li.innerHTML =
+      '<span class="check-circle"></span>' +
+      '<span class="item-text">' + name + '</span>' +
+      '<span class="item-qty">' + qty + '</span>' +
+      '<button class="item-delete" onclick="event.stopPropagation(); deleteGroceryItem(this)">✕</button>';
+    li.style.opacity = '0';
+    li.style.transform = 'scale(0.9)';
+    list.appendChild(li);
+    setTimeout(() => {
+      li.style.transition = 'all 0.4s';
+      li.style.opacity = '1';
+      li.style.transform = 'scale(1)';
+    }, 10);
+    // Flash the card
+    card.style.transition = 'all 0.3s';
+    card.style.background = 'var(--sage)';
+    card.style.color = 'var(--cream)';
+    card.style.transform = 'scale(0.95)';
+    setTimeout(() => {
+      card.style.background = '';
+      card.style.color = '';
+      card.style.transform = '';
+    }, 600);
+    updateStickyCount();
+    showToast('Added ' + name);
+  }
+
+  function switchSugTab(tab, category) {
+    document.querySelectorAll('.sug-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const grid = document.getElementById('sugGrid');
+    const sets = {
+      'running-low': [
+        { emoji:'🧈', name:'Ghee', reason:'200g left', badge:'low', qty:'500 ml' },
+        { emoji:'🫘', name:'Moong dal', reason:'out of stock', badge:'out', qty:'1 kg' },
+        { emoji:'🌶️', name:'Chili', reason:'100g left', badge:'low', qty:'100g' },
+        { emoji:'🥜', name:'Peanuts', reason:'high protein', badge:'', qty:'250g' },
+        { emoji:'🌾', name:'Atta', reason:'weekly', badge:'', qty:'2 kg' },
+        { emoji:'🍯', name:'Jaggery', reason:'satvic sweet', badge:'', qty:'250g' }
+      ],
+      'for-recipes': [
+        { emoji:'🥒', name:'Bottle gourd', reason:'for khichdi', badge:'', qty:'1 pc' },
+        { emoji:'🥥', name:'Coconut', reason:'moong soup', badge:'', qty:'1 pc' },
+        { emoji:'🌿', name:'Methi leaves', reason:'thepla', badge:'', qty:'1 bunch' },
+        { emoji:'🥥', name:'Curry leaves', reason:'tadka', badge:'', qty:'1 bunch' },
+        { emoji:'🌰', name:'Cumin seeds', reason:'daily tadka', badge:'', qty:'100g' },
+        { emoji:'🥛', name:'Buttermilk', reason:'raita bowl', badge:'', qty:'500 ml' }
+      ],
+      'staples': [
+        { emoji:'🌾', name:'Atta', reason:'weekly', badge:'', qty:'2 kg' },
+        { emoji:'🍚', name:'Basmati rice', reason:'monthly', badge:'', qty:'5 kg' },
+        { emoji:'🧂', name:'Rock salt', reason:'sendha', badge:'', qty:'500g' },
+        { emoji:'🧈', name:'Ghee', reason:'cooking fat', badge:'low', qty:'500 ml' },
+        { emoji:'🥛', name:'Milk', reason:'daily', badge:'', qty:'1 L' },
+        { emoji:'🍯', name:'Jaggery', reason:'satvic sweet', badge:'', qty:'500g' }
+      ],
+      'tithi-safe': [
+        { emoji:'🫘', name:'Dry kathol', reason:'no-green day', badge:'', qty:'500g' },
+        { emoji:'🥛', name:'Curd', reason:'tithi safe', badge:'', qty:'500g' },
+        { emoji:'🥜', name:'Peanuts', reason:'protein', badge:'', qty:'250g' },
+        { emoji:'🫓', name:'Khakhra', reason:'tithi snack', badge:'', qty:'1 pack' },
+        { emoji:'🌰', name:'Moong flour', reason:'ladoo', badge:'', qty:'500g' },
+        { emoji:'🧂', name:'Rock salt', reason:'fasting salt', badge:'', qty:'500g' }
+      ]
+    };
+    const items = sets[category] || sets['running-low'];
+    grid.innerHTML = items.map(it =>
+      '<div class="sug-card ' + it.badge + '" onclick="addSuggestion(this, \'' + it.name + '\', \'' + it.qty + '\')">' +
+        '<span class="sug-card-emoji">' + it.emoji + '</span>' +
+        '<div class="sug-card-name">' + it.name + '</div>' +
+        '<div class="sug-card-reason">' + it.reason + '</div>' +
+      '</div>'
+    ).join('');
+  }
+
+  let toastTimeout;
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2000);
+  }
+
+  // Show parva tithi reminder on first load
+  setTimeout(() => {
+    showToast('🔔 Parva tithi tomorrow · Sud Pacham');
+  }, 1200);
+</script>
+
+</body>
+</html>
