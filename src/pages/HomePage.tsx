@@ -21,6 +21,57 @@ const HABITS = [
   { key: "gratitude", icon: "🙏", label: "Gratitude" },
 ];
 
+const JAIN_QUOTES = [
+  {
+    text: "The greatest mistake of a soul is non-awareness of its own nature.",
+    attr: "Lord Mahavir",
+  },
+  {
+    text: "Do not injure, abuse, oppress, enslave, insult, torment, torture, or kill any creature or living being.",
+    attr: "Lord Mahavir",
+  },
+  {
+    text: "A man is seated on top of a tree in the midst of a burning forest. He sees all living beings perish. But he doesn't realise that the same fate is soon to overtake him also. That man is a fool.",
+    attr: "Lord Mahavir",
+  },
+  {
+    text: "Have compassion towards all living beings. Hatred leads to destruction.",
+    attr: "Lord Mahavir",
+  },
+  {
+    text: "Kill not, cause no pain. Nonviolence is the greatest religion.",
+    attr: "Lord Mahavir",
+  },
+  {
+    text: "Fight with yourself; why fight with external foes? He who conquers himself through himself will obtain happiness.",
+    attr: "Lord Mahavir",
+  },
+  {
+    text: "The soul comes alone and goes alone, no one companies it, and no one becomes its mate.",
+    attr: "Lord Mahavir",
+  },
+  {
+    text: "Attachment and aversion are the root cause of karma, and karma originates from infatuation. Karma is the root cause of birth and death.",
+    attr: "Lord Mahavir",
+  },
+  {
+    text: "One who is pure in thought, word and deed, one who neither harms nor causes harm — that soul treads the path of liberation.",
+    attr: "Jain Teaching",
+  },
+  {
+    text: "Eating with awareness is the first act of ahimsa we perform each day.",
+    attr: "Jain Teaching",
+  },
+  {
+    text: "He who neglects or disregards the existence of earth, air, fire, water and vegetation disregards his own existence which is entwined with them.",
+    attr: "Lord Mahavir",
+  },
+  {
+    text: "All breathing, existing, living, sentient creatures should not be slain, nor treated with violence, nor abused, nor tormented.",
+    attr: "Acaranga Sutra",
+  },
+];
+
 const SATVIC_QUOTES = [
   "A pure mind begins with a pure plate.",
   "Eat with awareness, live with intention.",
@@ -258,6 +309,65 @@ const STYLES = `
   }
   .hp-streak-icon { font-size: 18px; margin-bottom: 4px; }
 
+  /* ── Jain quotes ── */
+  .hp-quotes-card {
+    background: linear-gradient(145deg, #2a1f0e 0%, #1e1408 100%);
+    border-radius: 22px; padding: 20px 18px 18px;
+    border: 1px solid rgba(217,119,50,0.25);
+    position: relative; overflow: hidden;
+  }
+  .hp-quotes-card::before {
+    content: "☸"; position: absolute;
+    top: -10px; right: 12px;
+    font-size: 80px; opacity: 0.06; color: #d97b32;
+    line-height: 1; pointer-events: none;
+  }
+  .hp-quotes-eyebrow {
+    font-size: 9px; font-weight: 800; letter-spacing: 0.18em;
+    text-transform: uppercase; color: rgba(217,150,60,0.7);
+    margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+  }
+  .hp-quotes-eyebrow::before {
+    content: ""; display: inline-block;
+    width: 16px; height: 1px; background: rgba(217,150,60,0.4);
+  }
+  .hp-quote-item {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .hp-quote-item:last-of-type { border-bottom: none; padding-bottom: 0; }
+  .hp-quote-item:first-of-type { padding-top: 0; }
+  .hp-quote-text {
+    font-size: 13px; font-weight: 500; line-height: 1.55;
+    color: #f0e6d0; font-style: italic;
+  }
+  .hp-quote-attr {
+    margin-top: 6px; font-size: 10px; font-weight: 700;
+    color: rgba(217,150,60,0.8); letter-spacing: 0.06em;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .hp-quote-attr::before {
+    content: "—"; color: rgba(217,150,60,0.4);
+  }
+  .hp-quotes-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 14px; padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .hp-quotes-dots { display: flex; gap: 5px; }
+  .hp-quotes-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: rgba(217,150,60,0.25); transition: background 0.2s;
+  }
+  .hp-quotes-dot.active { background: rgba(217,150,60,0.8); width: 14px; border-radius: 3px; }
+  .hp-quotes-btn {
+    background: rgba(217,150,60,0.15); border: 1px solid rgba(217,150,60,0.25);
+    color: rgba(217,150,60,0.9); border-radius: 20px;
+    padding: 5px 12px; font-size: 11px; font-weight: 700;
+    cursor: pointer; transition: background 0.18s;
+  }
+  .hp-quotes-btn:active { background: rgba(217,150,60,0.28); }
+
   /* ── Weekly streak calendar ── */
   .hp-week-card {
     background: var(--ivory); border-radius: 18px;
@@ -367,6 +477,7 @@ export default function HomePage({ meals }: HomePageProps) {
 
   const [dayData, setDayData] = useState<DayData>(() => loadDayData(waterGoalL));
   const [weekData, setWeekData] = useState<Record<string, DayData | null>>(() => loadWeekData());
+  const [quoteIdx, setQuoteIdx] = useState(() => new Date().getDate() % JAIN_QUOTES.length);
 
   useEffect(() => {
     saveDayData(dayData);
@@ -577,6 +688,38 @@ export default function HomePage({ meals }: HomePageProps) {
             );
           })}
         </div>
+
+        {/* Jain / Mahavir quotes */}
+        {(() => {
+          const visibleCount = 2;
+          const start = quoteIdx;
+          const visible = Array.from({ length: visibleCount }, (_, i) =>
+            JAIN_QUOTES[(start + i) % JAIN_QUOTES.length]
+          );
+          const next = () => setQuoteIdx((q) => (q + visibleCount) % JAIN_QUOTES.length);
+          return (
+            <div className="hp-quotes-card">
+              <div className="hp-quotes-eyebrow">Wisdom of Mahavir</div>
+              {visible.map((q, i) => (
+                <div key={start + i} className="hp-quote-item">
+                  <div className="hp-quote-text">"{q.text}"</div>
+                  <div className="hp-quote-attr">{q.attr}</div>
+                </div>
+              ))}
+              <div className="hp-quotes-nav">
+                <div className="hp-quotes-dots">
+                  {Array.from({ length: Math.ceil(JAIN_QUOTES.length / visibleCount) }).map((_, i) => (
+                    <div
+                      key={i}
+                      className={`hp-quotes-dot${Math.floor(quoteIdx / visibleCount) === i ? " active" : ""}`}
+                    />
+                  ))}
+                </div>
+                <button className="hp-quotes-btn" onClick={next}>Next wisdom →</button>
+              </div>
+            </div>
+          );
+        })()}
 
       </div>
     </>
