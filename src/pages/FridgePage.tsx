@@ -647,10 +647,20 @@ interface SuggestedRecipe {
 const FILTER_OPTIONS = ["All", "Can make", "Almost", "Easy", "Quick"] as const;
 type FilterOption = (typeof FILTER_OPTIONS)[number];
 
+const PANTRY_STAPLES = [
+  "water", "ghee", "oil", "masala", "peanut", "peanuts", "seeds",
+  "cumin seeds", "cumin", "mustard seeds", "mustard", "turmeric",
+  "salt", "sugar", "cardamom", "cinnamon", "clove", "cloves",
+  "black pepper", "pepper", "hing", "asafoetida", "bay leaf",
+  "besan", "rice flour", "wheat flour", "atta", "maida",
+];
+
 function matchRecipes(fridgeItems: FridgeItem[]): SuggestedRecipe[] {
-  const available = fridgeItems
+  const fromFridge = fridgeItems
     .filter((i) => i.status !== "out")
     .map((i) => i.name.toLowerCase().trim());
+
+  const available = [...fromFridge, ...PANTRY_STAPLES];
 
   const normalize = (s: string) => s.toLowerCase().replace(/[^a-z\s]/g, "").trim();
 
