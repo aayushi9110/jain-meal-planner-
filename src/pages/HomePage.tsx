@@ -53,6 +53,40 @@ function saveDayData(data: DayData) {
   localStorage.setItem(`dayData_${todayKey()}`, JSON.stringify(data));
 }
 
+const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+function getWeekDays(): { dateKey: string; label: string; date: number; isToday: boolean; isFuture: boolean }[] {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - i);
+    const dateKey = d.toISOString().slice(0, 10);
+    days.push({
+      dateKey,
+      label: DAY_NAMES[d.getDay()],
+      date: d.getDate(),
+      isToday: i === 0,
+      isFuture: false,
+    });
+  }
+  return days;
+}
+
+function loadWeekData(): Record<string, DayData | null> {
+  const result: Record<string, DayData | null> = {};
+  getWeekDays().forEach(({ dateKey }) => {
+    try {
+      const raw = localStorage.getItem(`dayData_${dateKey}`);
+      result[dateKey] = raw ? JSON.parse(raw) : null;
+    } catch {
+      result[dateKey] = null;
+    }
+  });
+  return result;
+}
+
 function getUserProfile() {
   try {
     const raw = localStorage.getItem("userProfile");
@@ -224,6 +258,64 @@ const STYLES = `
   }
   .hp-streak-icon { font-size: 18px; margin-bottom: 4px; }
 
+  /* ── Weekly streak calendar ── */
+  .hp-week-card {
+    background: var(--ivory); border-radius: 18px;
+    border: 1px solid var(--line); padding: 14px 16px;
+  }
+  .hp-week-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .hp-week-title {
+    font-size: 13px; font-weight: 800; color: var(--ink);
+  }
+  .hp-week-streak {
+    font-size: 11px; font-weight: 700; color: var(--saffron-deep);
+    background: rgba(217,119,50,0.12); border: 1px solid rgba(217,119,50,0.25);
+    padding: 3px 9px; border-radius: 12px;
+  }
+  .hp-week-days {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+  }
+  .hp-week-day {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+  }
+  .hp-week-day-name {
+    font-size: 9px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--ink-soft);
+  }
+  .hp-week-day-name.today-lbl { color: var(--saffron); }
+  .hp-week-dot-wrap {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: grid; place-items: center;
+    position: relative; overflow: hidden;
+  }
+  .hp-week-dot-wrap.empty { background: #f0ece4; border: 1.5px solid var(--line); }
+  .hp-week-dot-wrap.partial { background: #fff5e6; border: 1.5px solid rgba(217,119,50,0.4); }
+  .hp-week-dot-wrap.full { background: #e8f5e9; border: 1.5px solid #81c784; }
+  .hp-week-dot-wrap.future { background: transparent; border: 1.5px dashed var(--line); }
+  .hp-week-dot-wrap.is-today { box-shadow: 0 0 0 2px var(--saffron); }
+  .hp-week-dot-icon { font-size: 14px; line-height: 1; }
+  .hp-week-day-date {
+    font-size: 9px; font-weight: 800; color: var(--ink-soft);
+  }
+  .hp-week-day-date.today-date { color: var(--saffron); }
+  .hp-week-day-frac {
+    font-size: 8px; font-weight: 600; color: var(--ink-soft); letter-spacing: -0.02em;
+  }
+  .hp-week-day-frac.full-frac { color: #2e7d32; }
+  .hp-week-legend {
+    display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;
+  }
+  .hp-week-legend-item {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 9px; font-weight: 600; color: var(--ink-soft);
+  }
+  .hp-week-legend-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+
   /* ── Meal timeline ── */
   .hp-meals-card {
     background: var(--ivory); border-radius: 18px;
@@ -274,8 +366,12 @@ export default function HomePage({ meals }: HomePageProps) {
   const quote = SATVIC_QUOTES[new Date().getDay() % SATVIC_QUOTES.length];
 
   const [dayData, setDayData] = useState<DayData>(() => loadDayData(waterGoalL));
+  const [weekData, setWeekData] = useState<Record<string, DayData | null>>(() => loadWeekData());
 
-  useEffect(() => { saveDayData(dayData); }, [dayData]);
+  useEffect(() => {
+    saveDayData(dayData);
+    setWeekData(loadWeekData());
+  }, [dayData]);
 
   const toggleHabit = (key: string) => {
     setDayData((d) => ({
@@ -347,6 +443,66 @@ export default function HomePage({ meals }: HomePageProps) {
             );
           })}
         </div>
+
+        {/* Weekly streak calendar */}
+        {(() => {
+          const weekDays = getWeekDays();
+          const total = HABITS.length;
+          let streakCount = 0;
+          for (let i = weekDays.length - 1; i >= 0; i--) {
+            const d = weekData[weekDays[i].dateKey];
+            const done = d ? Object.values(d.habits).filter(Boolean).length : 0;
+            if (done === total) streakCount++;
+            else break;
+          }
+          return (
+            <div className="hp-week-card">
+              <div className="hp-week-header">
+                <div className="hp-week-title">This week</div>
+                <div className="hp-week-streak">🔥 {streakCount} perfect day{streakCount !== 1 ? "s" : ""}</div>
+              </div>
+              <div className="hp-week-days">
+                {weekDays.map((day) => {
+                  const d = day.isToday ? dayData : weekData[day.dateKey];
+                  const done = d ? Object.values(d.habits).filter(Boolean).length : 0;
+                  const hasData = d !== null;
+                  const status = !hasData ? "empty" : done === total ? "full" : done > 0 ? "partial" : "empty";
+                  const icon = status === "full" ? "✅" : status === "partial" ? "🌤️" : "○";
+                  return (
+                    <div key={day.dateKey} className="hp-week-day">
+                      <span className={`hp-week-day-name${day.isToday ? " today-lbl" : ""}`}>
+                        {day.label}
+                      </span>
+                      <div className={`hp-week-dot-wrap ${status}${day.isToday ? " is-today" : ""}`}>
+                        <span className="hp-week-dot-icon">{icon}</span>
+                      </div>
+                      <span className={`hp-week-day-date${day.isToday ? " today-date" : ""}`}>
+                        {day.date}
+                      </span>
+                      <span className={`hp-week-day-frac${status === "full" ? " full-frac" : ""}`}>
+                        {hasData ? `${done}/${total}` : "–"}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="hp-week-legend">
+                <div className="hp-week-legend-item">
+                  <div className="hp-week-legend-dot" style={{ background: "#81c784" }} />
+                  All habits done
+                </div>
+                <div className="hp-week-legend-item">
+                  <div className="hp-week-legend-dot" style={{ background: "#ffb74d" }} />
+                  Partial
+                </div>
+                <div className="hp-week-legend-item">
+                  <div className="hp-week-legend-dot" style={{ background: "#d9cfc4" }} />
+                  No data
+                </div>
+              </div>
+            </div>
+          );
+        })()}
 
         {/* Water tracker */}
         <div className="hp-water-card">
