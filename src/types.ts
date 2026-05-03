@@ -53,3 +53,18 @@ export interface GroceryItem {
   qty: string;
   done: boolean;
 }
+
+export interface UserProfile {
+  name: string;
+  age: string;
+  gender: string;
+  diet: string;
+  conditions: string[];
+  activityLevel: string;
+  goals: string[];
+  fastingPractice: string;
+  allergies: string[];
+  sleepHours: string;
+  waterLitres: string;
+  mealsPerDay: string;
+}

@@ -3,6 +3,7 @@ import type { ComponentType } from "react";
 import AppHeader from "./components/AppHeader/AppHeader";
 import BottomNav from "./components/BottomNav/BottomNav";
 import MenuOverlay from "./components/MenuOverlay/MenuOverlay";
+import Onboarding from "./components/Onboarding/Onboarding";
 import {
   groceryItems,
   homeStats,
@@ -19,7 +20,7 @@ import GroceryPage from "./pages/GroceryPage";
 import HomePage from "./pages/HomePage";
 import ProfilePage from "./pages/ProfilePage";
 import RecipesPage from "./pages/RecipesPage";
-import type { HomeStat, Meal, WeekDay, Recipe, InventoryItem, GroceryItem } from "./types";
+import type { HomeStat, Meal, WeekDay, Recipe, InventoryItem, GroceryItem, UserProfile } from "./types";
 
 type PageKey = "home" | "calendar" | "recipes" | "fridge" | "grocery" | "profile";
 
@@ -129,10 +130,22 @@ const APP_STYLES = `
 function App() {
   const [activePage, setActivePage] = useState<PageKey>("home");
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
+  const [profile, setProfile] = useState<UserProfile | null>(() => {
+    try {
+      const stored = localStorage.getItem("userProfile");
+      return stored ? (JSON.parse(stored) as UserProfile) : null;
+    } catch {
+      return null;
+    }
+  });
 
   const CurrentPage = useMemo(() => pageMap[activePage], [activePage]);
 
   const handlePageSelect = (key: string): void => setActivePage(key as PageKey);
+
+  const handleOnboardingComplete = (p: UserProfile) => {
+    setProfile(p);
+  };
 
   return (
     <main className="app-bg">
@@ -143,27 +156,33 @@ function App() {
           <span>5G 100%</span>
         </div>
 
-        <AppHeader onMenuClick={() => setMenuOpen(true)} />
+        {!profile ? (
+          <Onboarding onComplete={handleOnboardingComplete} />
+        ) : (
+          <>
+            <AppHeader onMenuClick={() => setMenuOpen(true)} />
 
-        <section className="screen">
-          <CurrentPage
-            stats={homeStats}
-            meals={meals}
-            weekPlan={weekPlan}
-            recipes={recipes}
-            inventory={inventory}
-            items={groceryItems}
-          />
-        </section>
+            <section className="screen">
+              <CurrentPage
+                stats={homeStats}
+                meals={meals}
+                weekPlan={weekPlan}
+                recipes={recipes}
+                inventory={inventory}
+                items={groceryItems}
+              />
+            </section>
 
-        <BottomNav items={navItems} activePage={activePage} onSelect={handlePageSelect} />
+            <BottomNav items={navItems} activePage={activePage} onSelect={handlePageSelect} />
 
-        <MenuOverlay
-          open={menuOpen}
-          items={menuItems}
-          onClose={() => setMenuOpen(false)}
-          onSelect={handlePageSelect}
-        />
+            <MenuOverlay
+              open={menuOpen}
+              items={menuItems}
+              onClose={() => setMenuOpen(false)}
+              onSelect={handlePageSelect}
+            />
+          </>
+        )}
       </div>
     </main>
   );
