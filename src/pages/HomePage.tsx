@@ -691,31 +691,26 @@ export default function HomePage({ meals }: HomePageProps) {
 
         {/* Jain / Mahavir quotes */}
         {(() => {
-          const visibleCount = 2;
-          const start = quoteIdx;
-          const visible = Array.from({ length: visibleCount }, (_, i) =>
-            JAIN_QUOTES[(start + i) % JAIN_QUOTES.length]
-          );
-          const next = () => setQuoteIdx((q) => (q + visibleCount) % JAIN_QUOTES.length);
+          const q = JAIN_QUOTES[quoteIdx];
+          const shuffle = () => {
+            let next;
+            do { next = Math.floor(Math.random() * JAIN_QUOTES.length); } while (next === quoteIdx);
+            setQuoteIdx(next);
+          };
           return (
             <div className="hp-quotes-card">
               <div className="hp-quotes-eyebrow">Wisdom of Mahavir</div>
-              {visible.map((q, i) => (
-                <div key={start + i} className="hp-quote-item">
-                  <div className="hp-quote-text">"{q.text}"</div>
-                  <div className="hp-quote-attr">{q.attr}</div>
-                </div>
-              ))}
+              <div className="hp-quote-item">
+                <div className="hp-quote-text">"{q.text}"</div>
+                <div className="hp-quote-attr">{q.attr}</div>
+              </div>
               <div className="hp-quotes-nav">
                 <div className="hp-quotes-dots">
-                  {Array.from({ length: Math.ceil(JAIN_QUOTES.length / visibleCount) }).map((_, i) => (
-                    <div
-                      key={i}
-                      className={`hp-quotes-dot${Math.floor(quoteIdx / visibleCount) === i ? " active" : ""}`}
-                    />
+                  {JAIN_QUOTES.map((_, i) => (
+                    <div key={i} className={`hp-quotes-dot${quoteIdx === i ? " active" : ""}`} />
                   ))}
                 </div>
-                <button className="hp-quotes-btn" onClick={next}>Next wisdom →</button>
+                <button className="hp-quotes-btn" onClick={shuffle}>✦ Shuffle</button>
               </div>
             </div>
           );
