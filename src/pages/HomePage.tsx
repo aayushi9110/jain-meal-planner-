@@ -705,11 +705,6 @@ export default function HomePage({ meals }: HomePageProps) {
                 <div className="hp-quote-attr">{q.attr}</div>
               </div>
               <div className="hp-quotes-nav">
-                <div className="hp-quotes-dots">
-                  {JAIN_QUOTES.map((_, i) => (
-                    <div key={i} className={`hp-quotes-dot${quoteIdx === i ? " active" : ""}`} />
-                  ))}
-                </div>
                 <button className="hp-quotes-btn" onClick={shuffle}>✦ Shuffle</button>
               </div>
             </div>
