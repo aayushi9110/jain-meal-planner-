@@ -240,7 +240,7 @@ const DEFAULT_ITEMS: FridgeItem[] = [
 ];
 
 const STYLES = `
-  .fp-wrap { display: flex; flex-direction: column; gap: 12px; }
+  .fp-wrap { display: flex; flex-direction: column; gap: 12px; padding-bottom: 32px; }
 
   .fp-topbar {
     display: flex; gap: 8px; align-items: center;
