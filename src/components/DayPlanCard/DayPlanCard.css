@@ -1,0 +1,64 @@
+.day-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--ivory);
+}
+
+.day-head {
+  border: 0;
+  width: 100%;
+  background: transparent;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+}
+
+.day-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+}
+
+.day-badge span {
+  font-family: "DM Mono", monospace;
+  font-size: 7px;
+  text-transform: uppercase;
+}
+
+.day-badge strong {
+  font-family: "Fraunces", serif;
+  font-size: 17px;
+}
+
+.day-text {
+  flex: 1;
+}
+
+.day-text h4 {
+  font-family: "Fraunces", serif;
+  font-size: 16px;
+}
+
+.day-text p {
+  font-family: "DM Mono", monospace;
+  color: var(--ink-soft);
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.day-meals {
+  border-top: 1px dashed var(--line);
+  padding: 10px;
+  display: grid;
+  gap: 6px;
+}
+
+.day-meals p {
+  font-family: "Fraunces", serif;
+}

@@ -1,0 +1,27 @@
+.section-card {
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 14px;
+}
+
+.section-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.section-card-head h3 {
+  font-family: "Fraunces", serif;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.section-card-head p {
+  font-family: "DM Mono", monospace;
+  color: var(--ink-soft);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}

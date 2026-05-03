@@ -1,0 +1,36 @@
+.bottom-nav {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  background: rgba(45, 36, 24, 0.96);
+  border-radius: 999px;
+  padding: 6px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.nav-item {
+  border: 0;
+  border-radius: 999px;
+  color: rgba(245, 239, 226, 0.7);
+  background: transparent;
+  padding: 8px 4px;
+  display: grid;
+  gap: 3px;
+  place-items: center;
+  font-family: "DM Mono", monospace;
+  font-size: 8px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.nav-item.active {
+  color: var(--ivory);
+  background: var(--saffron);
+}
+
+.nav-icon {
+  font-size: 13px;
+}

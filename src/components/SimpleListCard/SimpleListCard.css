@@ -1,0 +1,4 @@
+.simple-list {
+  display: grid;
+  gap: 8px;
+}

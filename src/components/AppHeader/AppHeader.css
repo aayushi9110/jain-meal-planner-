@@ -1,0 +1,51 @@
+.header {
+  padding: 10px 20px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--saffron);
+  color: var(--ivory);
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+}
+
+.logo-text {
+  font-family: "Fraunces", serif;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+
+.logo-text span {
+  color: var(--saffron-deep);
+}
+
+.menu-btn {
+  border: 1px solid var(--ink);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-content: center;
+  gap: 4px;
+}
+
+.menu-btn span {
+  width: 14px;
+  height: 1.5px;
+  background: var(--ink);
+  display: block;
+}
